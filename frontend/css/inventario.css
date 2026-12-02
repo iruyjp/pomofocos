@@ -6,8 +6,10 @@
    ===================================================== */
 
 .conteudo-inventario {
-  width: 353px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 10px auto 0;
   padding: 10.8px 14.4px 0;
   display: flex;
@@ -76,12 +78,21 @@
 .equipamentos {
   padding: 10.8px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
+  min-width: 0;
 }
 
 .espaco-item {
-  height: 65px;
+  min-height: 65px;
+  min-width: 0;
+  padding: 6px 4px;
+  font-family: var(--fonte-texto);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,11 +140,15 @@
 
 .item-destaque {
   display: flex;
+  gap: 8px;
+  min-width: 0;
   align-items: flex-start;
   justify-content: space-between;
 }
 
 .item-destaque h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--fonte-pixel);
   font-weight: 400;
   font-size: 20.8px;
@@ -146,6 +161,7 @@
 }
 
 .descricao-item {
+  overflow-wrap: anywhere;
   font-size: 10.8px;
   line-height: 1.35;
   color: var(--cor-texto-suave);
