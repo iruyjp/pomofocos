@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFocos - Foco</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/foco.css" />
+</head>
+<body>
+
+  <!-- Telas 05 a 08 · Sessão de foco (RF03, RF04, RF05, RF10).
+       Uma página só: rodando (05/06), pausada (07) e a janela
+       de desistência (08). Desistir leva direto às estatísticas. -->
+  <main class="tela-celular" id="tela-foco">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="missoes.html" aria-label="Voltar">‹</button>
+        <a href="perfil.html" class="marca" title="Meu perfil"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></a>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho" id="info-sessao">FOCO</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="navegacao navegacao-foco">
+      <a href="missoes.html">MISSÕES</a>
+      <a href="foco.html" class="aba-ativa">FOCO</a>
+      <a href="inventario.html" class="pequeno">INVENTÁRIO</a>
+      <a href="conquistas.html" class="pequeno">CONQUISTAS</a>
+    </nav>
+
+    <!-- Sem sessão ativa -->
+    <div class="conteudo-foco escondido" id="sem-sessao">
+      <section class="painel painel-vazio">
+        <span class="emoji-vazio">⚔️</span>
+        <h2>NENHUMA BATALHA ATIVA</h2>
+        <p>Escolha uma tarefa, um monstro e o tempo de batalha para começar um ciclo de foco.</p>
+        <a href="missoes.html" class="botao-principal">ESCOLHER MISSÃO</a>
+      </section>
+    </div>
+
+    <!-- Com sessão ativa -->
+    <div class="conteudo-foco escondido" id="com-sessao">
+      <section class="cartao personagem-ativo">
+        <img class="retrato" data-retrato src="img/deusa-suprema.png" alt="" />
+        <div class="evolucao">
+          <span class="nome-personagem" data-nome-personagem></span>
+          <div class="linha-nivel"><span data-titulo-nivel></span><span class="xp" data-xp></span></div>
+          <div class="barra"><div class="preenchimento" data-barra-xp style="width: 0%;"></div></div>
+        </div>
+      </section>
+
+      <section class="cartao adversario">
+        <img class="imagem-monstro" id="imagem-monstro" src="img/slime-da-distracao.png" alt="" />
+        <div class="vida-monstro">
+          <span class="nome-monstro" id="nome-monstro"></span>
+          <div class="linha-vida"><span class="nivel-monstro" id="nivel-monstro"></span><span class="pontos-vida" id="texto-vida">100% PV</span></div>
+          <div class="barra barra-vida"><div class="preenchimento" id="barra-vida" style="width: 100%;"></div></div>
+        </div>
+      </section>
+
+      <section class="painel painel-cronometro">
+        <div class="cronometro">
+          <span class="estado" id="estado-sessao">● FOCO EM ANDAMENTO</span>
+          <div class="relogio" id="relogio">
+            <div class="tempo">
+              <span class="tempo-restante" id="tempo-restante">25:00</span>
+              <span class="tempo-legenda" id="tempo-legenda">DE 25 MINUTOS</span>
+            </div>
+          </div>
+          <p class="dica-cronometro" id="dica-cronometro">Cada minuto de foco reduz a vida do monstro.</p>
+        </div>
+        <div class="missao-atual">
+          <span class="rotulo">MISSÃO ATUAL</span>
+          <span class="tarefa" id="nome-tarefa"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="acoes-tela escondido" id="acoes-sessao">
+      <div class="acoes-lado-a-lado">
+        <button type="button" class="botao-principal" id="botao-pausar">PAUSAR</button>
+        <button type="button" class="botao-contorno" id="botao-desistir">DESISTIR</button>
+      </div>
+      <p class="texto-ajuda" id="texto-rodape">O monstro perde vida conforme você mantém o foco.</p>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/foco.js"></script>
+</body>
+</html>

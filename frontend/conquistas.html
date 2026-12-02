@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Suas Conquistas</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/conquistas.css" />
+</head>
+<body>
+
+  <!-- Tela 12 · Conquistas e estatísticas (RF09 e RF28).
+       Quem desiste de uma missão cai direto aqui. -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="missoes.html" aria-label="Voltar">‹</button>
+        <a href="perfil.html" class="marca" title="Meu perfil"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></a>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho">ESTATÍSTICAS</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="conteudo-conquistas">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">SUAS CONQUISTAS</h1>
+        <p class="subtitulo-tela">Pequenas vitórias. Grandes evoluções.</p>
+      </div>
+
+      <nav class="navegacao">
+        <a href="missoes.html">MISSÕES</a>
+        <a href="foco.html">FOCO</a>
+        <a href="inventario.html" class="pequeno">INVENTÁRIO</a>
+        <a href="conquistas.html" class="pequeno aba-ativa">CONQUISTAS</a>
+      </nav>
+
+      <div class="cartao resumo-conquistas">
+        <span id="resumo-conquistas">0 DE 4 DESBLOQUEADAS</span>
+        <span class="porcentagem" id="porcentagem-conquistas">0%</span>
+      </div>
+
+      <ul class="lista-conquistas" id="lista-conquistas"></ul>
+
+      <div class="estatisticas">
+        <section class="cartao painel-nivel">
+          <div class="linha-level">
+            <span class="level" id="level">LEVEL 1</span>
+            <span class="xp-level" id="xp-level">0/100 XP</span>
+          </div>
+          <div class="barra-level"><div class="preenchimento-level" id="barra-level" style="width: 0%;"></div></div>
+          <span class="falta-nivel" id="falta-nivel">0% PARA O NÍVEL 2</span>
+          <div class="metricas">
+            <div class="metrica"><span>SESSÕES</span><strong id="metrica-sessoes">0</strong></div>
+            <div class="metrica"><span>MINUTOS</span><strong id="metrica-minutos">0</strong></div>
+            <div class="metrica"><span>CONCLUSÃO</span><strong id="metrica-conclusao">0%</strong></div>
+            <div class="metrica"><span>STREAK</span><strong id="metrica-sequencia">0 DIAS</strong></div>
+          </div>
+        </section>
+
+        <section class="cartao grafico-semana">
+          <span class="titulo-grafico">ÚLTIMOS 7 DIAS</span>
+          <ul class="barras-dias" id="barras-dias"></ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="acoes-tela acoes-conquistas">
+      <a href="missoes.html" class="botao-principal">NOVA MISSÃO</a>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/conquistas.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PomoFócos - Painel da Equipe</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body>
+
+  <!-- Painel administrativo (ator A05) com os dados reais salvos:
+       RF14 a RF17, RF20 a RF23 e RF27 -->
+  <main class="tela-celular tela-larga">
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="index.html" aria-label="Voltar">‹</button>
+        <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFÓCOS · EQUIPE</span></div>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho" id="admin-logado"></span>
+        <button type="button" class="botao-contorno botao-sair" id="sair-admin">SAIR</button>
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <nav class="navegacao">
+        <a href="#" class="aba-ativa" data-alvo="secao-relatorios">RELATÓRIOS</a>
+        <a href="#" data-alvo="secao-usuarios">USUÁRIOS</a>
+        <a href="#" data-alvo="secao-missoes">MISSÕES</a>
+        <a href="#" data-alvo="secao-recompensas">RECOMPENSAS</a>
+        <a href="#" data-alvo="secao-regras">REGRAS E AUDITORIA</a>
+      </nav>
+
+      <!-- RF16 e RF17: relatórios por período -->
+      <section id="secao-relatorios" class="secao-admin">
+        <div class="filtro-periodo">
+          <label>DE <input type="date" id="data-de" class="campo-data" /></label>
+          <label>ATÉ <input type="date" id="data-ate" class="campo-data" /></label>
+        </div>
+        <div class="grade-numeros">
+          <div class="cartao numero"><span>USUÁRIOS ATIVOS NO PERÍODO</span><strong id="rel-ativos">0</strong></div>
+          <div class="cartao numero"><span>SESSÕES CONCLUÍDAS</span><strong class="verde" id="rel-concluidas">0</strong></div>
+          <div class="cartao numero"><span>SESSÕES INTERROMPIDAS</span><strong class="rosa" id="rel-interrompidas">0</strong></div>
+          <div class="cartao numero"><span>TAXA DE ABANDONO</span><strong id="rel-abandono">0%</strong></div>
+        </div>
+        <div class="painel">
+          <h2 class="titulo-painel">MISSÕES MAIS CONCLUÍDAS</h2>
+          <table class="tabela-admin">
+            <thead><tr><th>Missão</th><th>Concluídas</th><th>Interrompidas</th><th>Abandono</th></tr></thead>
+            <tbody id="rel-missoes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RF14 e RF15: usuários -->
+      <section id="secao-usuarios" class="secao-admin escondido">
+        <div class="painel">
+          <table class="tabela-admin">
+            <thead><tr><th>Usuário</th><th>Status</th><th>Nível</th><th>XP</th><th>Sessões</th><th></th></tr></thead>
+            <tbody id="tabela-usuarios"></tbody>
+          </table>
+          <p class="texto-ajuda">Bloquear, resetar XP e excluir pedem confirmação e motivo, e ficam na auditoria.</p>
+        </div>
+      </section>
+
+      <!-- RF21: missões (criar, editar, excluir — T05, T06, T07) -->
+      <section id="secao-missoes" class="secao-admin escondido">
+        <div class="duas-colunas">
+          <div class="painel">
+            <h2 class="titulo-painel">MONSTROS</h2>
+            <table class="tabela-admin">
+              <thead><tr><th>Monstro</th><th>Nível mínimo</th><th>Status</th><th></th></tr></thead>
+              <tbody id="tabela-missoes"></tbody>
+            </table>
+          </div>
+          <form class="painel" id="formulario-missao" novalidate>
+            <h2 class="titulo-painel" id="titulo-formulario-missao">NOVA MISSÃO</h2>
+            <div class="campo">
+              <label for="missao-nome">NOME DO MONSTRO</label>
+              <div class="entrada"><input type="text" id="missao-nome" maxlength="40" placeholder="Ex.: Slime das redes sociais" /></div>
+            </div>
+            <div class="campo">
+              <label for="missao-nivel">NÍVEL MÍNIMO</label>
+              <div class="entrada"><input type="number" id="missao-nivel" min="1" max="99" value="1" /></div>
+            </div>
+            <div class="campo">
+              <label for="missao-cor">COR DO SLIME</label>
+              <div class="entrada"><input type="range" id="missao-cor" min="0" max="359" value="0" /><img src="img/slime-da-distracao.png" alt="" id="previa-cor" class="previa-slime" /></div>
+            </div>
+            <p id="erro-missao" class="mensagem-erro escondido"></p>
+            <button type="submit" class="botao-principal" id="salvar-missao">SALVAR MISSÃO</button>
+            <button type="button" class="botao-contorno escondido" id="cancelar-missao">CANCELAR EDIÇÃO</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- RF22: recompensas (itens do inventário) -->
+      <section id="secao-recompensas" class="secao-admin escondido">
+        <div class="duas-colunas">
+          <div class="painel">
+            <h2 class="titulo-painel">ITENS POR NÍVEL</h2>
+            <table class="tabela-admin">
+              <thead><tr><th>Item</th><th>Ganha no</th><th>Jogadores com o item</th><th></th></tr></thead>
+              <tbody id="tabela-recompensas"></tbody>
+            </table>
+            <p class="texto-ajuda">A Poção de foco vem de cada missão concluída e não pode ser excluída.</p>
+          </div>
+          <form class="painel" id="formulario-recompensa" novalidate>
+            <h2 class="titulo-painel" id="titulo-formulario-recompensa">NOVO ITEM</h2>
+            <div class="campo">
+              <label for="recompensa-nome">NOME</label>
+              <div class="entrada"><input type="text" id="recompensa-nome" maxlength="30" placeholder="Ex.: Botas da agilidade" /></div>
+            </div>
+            <div class="campo">
+              <label for="recompensa-emoji">ÍCONE (EMOJI)</label>
+              <div class="entrada"><input type="text" id="recompensa-emoji" maxlength="4" placeholder="🥾" /></div>
+            </div>
+            <div class="campo">
+              <label for="recompensa-nivel">NÍVEL EM QUE O JOGADOR GANHA</label>
+              <div class="entrada"><input type="number" id="recompensa-nivel" min="2" max="99" value="10" /></div>
+            </div>
+            <div class="campo">
+              <label for="recompensa-descricao">DESCRIÇÃO</label>
+              <div class="entrada"><input type="text" id="recompensa-descricao" maxlength="90" placeholder="Aparece no inventário" /></div>
+            </div>
+            <p id="erro-recompensa" class="mensagem-erro escondido"></p>
+            <button type="submit" class="botao-principal">SALVAR ITEM</button>
+            <button type="button" class="botao-contorno escondido" id="cancelar-recompensa">CANCELAR EDIÇÃO</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- RF23 (regras de recompensa) e RF27 (auditoria) -->
+      <section id="secao-regras" class="secao-admin escondido">
+        <div class="duas-colunas">
+          <form class="painel" id="formulario-regras" novalidate>
+            <h2 class="titulo-painel">REGRAS DE RECOMPENSA</h2>
+            <div class="linha-regra"><span>Tempos de batalha (fixo pelo documento)</span><strong>25 / 50 / 75 / 100 min 🔒</strong></div>
+            <label class="linha-regra"><span>XP a cada 25 min concluídos</span><input type="number" id="regra-xp" min="1" max="1000" class="campo-regra" /></label>
+            <label class="linha-regra"><span>XP perdido ao desistir</span><input type="number" id="regra-penalidade" min="0" max="1000" class="campo-regra" /></label>
+            <label class="linha-regra"><span>XP para subir de nível</span><input type="number" id="regra-nivel" min="10" max="10000" class="campo-regra" /></label>
+            <label class="linha-regra"><span>Pausa curta (min)</span><input type="number" id="regra-pausa" min="1" max="15" class="campo-regra" /></label>
+            <div class="linha-regra"><span>Pausa longa / blocos</span><strong>15–30 min após 4 blocos</strong></div>
+            <div class="linha-regra"><span>Novo personagem</span><strong>a cada 10 níveis</strong></div>
+            <p class="texto-ajuda">Valores do documento: 10 · 10 · 100 · 5. Mudanças valem para as próximas sessões.</p>
+            <div class="acoes-lado-a-lado">
+              <button type="button" class="botao-contorno" id="restaurar-regras">VALORES DO DOCUMENTO</button>
+              <button type="submit" class="botao-principal">SALVAR REGRAS</button>
+            </div>
+          </form>
+          <div class="painel">
+            <h2 class="titulo-painel">AUDITORIA</h2>
+            <ul class="lista-auditoria" id="lista-auditoria"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/admin-painel.js"></script>
+</body>
+</html>

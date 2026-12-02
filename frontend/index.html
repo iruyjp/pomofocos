@@ -1,12 +1,72 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PomoFocos</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFocos - Login</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+  <!-- Tela 02 · Login (RF01). É a primeira tela do app, por isso não tem "voltar". -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFOCOS</span></div>
+      <span class="info-cabecalho">BEM-VINDO DE VOLTA</span>
+    </header>
+
+    <div class="conteudo conteudo-login">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">ENTRAR NA BATALHA</h1>
+        <p class="subtitulo-tela">Acesse sua jornada e prepare-se para vencer a distração.</p>
+      </div>
+
+      <form id="formulario-login" class="painel painel-sombra painel-login" novalidate>
+        <div class="campo">
+          <label for="campo-usuario">NOME DE USUÁRIO</label>
+          <div class="entrada">
+            <span class="icone-campo">👤</span>
+            <input type="text" id="campo-usuario" placeholder="Digite seu usuário ou e-mail" required autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="campo-senha">SENHA</label>
+          <div class="entrada">
+            <span class="icone-campo">🔒</span>
+            <input type="password" id="campo-senha" placeholder="Digite sua senha" required autocomplete="current-password" />
+          </div>
+        </div>
+
+        <p id="erro-login" class="mensagem-erro escondido" role="alert"></p>
+
+        <button type="submit" class="botao-principal">ENTRAR</button>
+
+        <!-- RF19: entrar com o Google (botão oficial, ver js/google.js) -->
+        <div class="divisor-ou"><span>ou</span></div>
+        <div id="botao-google" class="area-google"></div>
+
+        <a href="recuperar-senha.html" class="link-esqueci">Esqueci minha senha</a>
+        <p class="texto-sem-conta">Ainda não possui uma conta?</p>
+        <a href="cadastro.html" class="botao-contorno">CRIAR CONTA</a>
+      </form>
+
+      <div class="mensagem-jornada">
+        <p class="frase-jornada">MENOS DISTRAÇÃO. MAIS EVOLUÇÃO.</p>
+        <p class="texto-jornada">Transforme seus minutos de estudo em experiência.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/google.js"></script>
+  <script src="js/login.js"></script>
+</body>
 </html>

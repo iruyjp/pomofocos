@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Perfil</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body>
+
+  <!-- Perfil (RF29): notificações (RF10), senha, dados (LGPD) e sair (RF18).
+       Abre clicando na marca POMOFÓCOS no topo das telas. -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="missoes.html" aria-label="Voltar">‹</button>
+        <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></div>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho">MEU PERFIL</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="conteudo conteudo-perfil">
+      <section class="cartao personagem-ativo">
+        <img class="retrato" data-retrato src="img/deusa-suprema.png" alt="" />
+        <div class="evolucao">
+          <span class="nome-personagem" id="nome-usuario"></span>
+          <div class="linha-nivel"><span id="email-usuario"></span><span class="xp" id="nivel-usuario"></span></div>
+          <span class="status-google" id="status-google"></span>
+          <a href="personagens.html" class="link-lilas">Trocar personagem</a>
+        </div>
+      </section>
+
+      <section class="painel">
+        <h2 class="titulo-painel">NOTIFICAÇÕES</h2>
+        <label class="linha-opcao"><span>Avisar quando o foco terminar</span><input type="checkbox" class="interruptor" data-preferencia="avisoFoco" /></label>
+        <label class="linha-opcao"><span>Avisar quando a pausa terminar</span><input type="checkbox" class="interruptor" data-preferencia="avisoPausa" /></label>
+        <label class="linha-opcao"><span>Som ao concluir</span><input type="checkbox" class="interruptor" data-preferencia="som" /></label>
+      </section>
+
+      <section class="painel">
+        <h2 class="titulo-painel">CONTA</h2>
+        <button type="button" class="linha-menu" id="abrir-senha">Alterar senha <span>›</span></button>
+        <form id="formulario-senha" class="formulario-senha escondido" novalidate>
+          <div class="entrada"><span class="icone-campo">🔒</span><input type="password" id="senha-atual" placeholder="Senha atual" autocomplete="current-password" /></div>
+          <div class="entrada"><span class="icone-campo">🔑</span><input type="password" id="senha-nova" placeholder="Nova senha (mín. 6)" autocomplete="new-password" /></div>
+          <p id="erro-senha" class="mensagem-erro escondido" role="alert"></p>
+          <button type="submit" class="botao-principal">SALVAR SENHA</button>
+        </form>
+        <button type="button" class="linha-menu" id="baixar-dados">Baixar meus dados (LGPD) <span>›</span></button>
+        <button type="button" class="linha-menu linha-perigo" id="excluir-conta">Excluir minha conta <span>›</span></button>
+      </section>
+    </div>
+
+    <div class="acoes-tela">
+      <button type="button" class="botao-contorno" id="botao-sair">SAIR DA CONTA</button>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/perfil.js"></script>
+</body>
+</html>

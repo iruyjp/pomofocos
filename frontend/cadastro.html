@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Cadastro</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/cadastro.css" />
+</head>
+<body>
+
+  <!-- Tela 01 · Cadastro (RF01) -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="index.html" aria-label="Voltar">‹</button>
+        <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></div>
+      </div>
+      
+    </header>
+
+    <div class="conteudo">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">CRIE SUA CONTA</h1>
+        <p class="subtitulo-tela">Sua jornada contra a distração começa aqui.</p>
+      </div>
+
+      <form id="formulario-cadastro" class="painel painel-sombra" novalidate>
+        <div class="campo">
+          <label for="campo-nome">NOME</label>
+          <div class="entrada">
+            <span class="icone-campo">🧙</span>
+            <input type="text" id="campo-nome" placeholder="Seu nome" maxlength="40" required autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="campo-email">EMAIL</label>
+          <div class="entrada">
+            <span class="icone-campo">✉</span>
+            <input type="email" id="campo-email" placeholder="seu@email.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="campo-usuario">NOME DE USUÁRIO</label>
+          <div class="entrada">
+            <span class="icone-campo">👤</span>
+            <input type="text" id="campo-usuario" placeholder="Escolha um usuário" maxlength="20" required autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="campo-senha">SENHA</label>
+          <div class="entrada">
+            <span class="icone-campo">🔒</span>
+            <input type="password" id="campo-senha" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password" />
+          </div>
+        </div>
+
+        <p id="erro-cadastro" class="mensagem-erro escondido" role="alert"></p>
+
+        <button type="submit" class="botao-principal">CRIAR CONTA</button>
+
+        <div class="divisor-ou"><span>ou</span></div>
+        <div id="botao-google" class="area-google"></div>
+
+        <p class="link-entrar">Já tem uma conta? <a href="index.html">Entrar</a></p>
+      </form>
+
+      <p class="texto-proximo-passo">Depois do cadastro, escolha seu personagem inicial.</p>
+    </div>
+
+    <div class="acoes-tela">
+      <p class="texto-ajuda">Seus dados ficam salvos neste aparelho.</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/google.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>

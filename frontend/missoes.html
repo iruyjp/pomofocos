@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Escolha sua Missão</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/missoes.css" />
+</head>
+<body>
+
+  <!-- Tela 04 · Escolha de missão (RF02, RF03, RF12, RF13) -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="personagens.html" aria-label="Voltar">‹</button>
+        <a href="perfil.html" class="marca" title="Meu perfil"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></a>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho" id="info-cabecalho">ETAPA 3 DE 3</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">ESCOLHA SUA MISSÃO</h1>
+        <p class="subtitulo-tela">Uma tarefa. Um monstro. Um ciclo de foco.</p>
+      </div>
+
+      <nav class="navegacao">
+        <a href="missoes.html" class="aba-ativa">MISSÕES</a>
+        <a href="foco.html">FOCO</a>
+        <a href="inventario.html" class="pequeno">INVENTÁRIO</a>
+        <a href="conquistas.html" class="pequeno">CONQUISTAS</a>
+      </nav>
+
+      <section class="cartao personagem-ativo">
+        <img class="retrato" data-retrato src="img/deusa-suprema.png" alt="" />
+        <div class="evolucao">
+          <span class="nome-personagem" data-nome-personagem></span>
+          <div class="linha-nivel"><span data-titulo-nivel></span><span class="xp" data-xp></span></div>
+          <div class="barra"><div class="preenchimento" data-barra-xp style="width: 0%;"></div></div>
+        </div>
+      </section>
+
+      <!-- RF12: escolher o monstro (‹ ›) e RF13: tempo de batalha -->
+      <section class="cartao cartao-monstro-duracao">
+        <div class="adversario adversario-compacto">
+          <button type="button" class="seta-monstro" id="monstro-anterior" aria-label="Monstro anterior">‹</button>
+          <img class="imagem-monstro" id="imagem-monstro" src="img/slime-da-distracao.png" alt="" />
+          <div class="vida-monstro">
+            <span class="nome-monstro" id="nome-monstro"></span>
+            <div class="linha-vida"><span class="nivel-monstro" id="nivel-monstro"></span><span class="pontos-vida" id="pv-monstro">100% PV</span></div>
+            <div class="barra barra-vida"><div class="preenchimento" style="width: 100%;"></div></div>
+          </div>
+          <button type="button" class="seta-monstro" id="monstro-seguinte" aria-label="Próximo monstro">›</button>
+        </div>
+
+        <div class="duracao">
+          <span class="rotulo-duracao">TEMPO DE BATALHA</span>
+          <div class="opcoes-duracao">
+            <button type="button" class="opcao-duracao selecionada" data-minutos="25">25 MIN</button>
+            <button type="button" class="opcao-duracao" data-minutos="50">50 MIN</button>
+            <button type="button" class="opcao-duracao" data-minutos="75">75 MIN</button>
+            <button type="button" class="opcao-duracao" data-minutos="100">100 MIN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RF02: criar, editar e excluir tarefas -->
+      <section class="painel painel-tarefas">
+        <div class="titulo-lista">
+          <h2>LISTA DE TAREFAS</h2>
+          <button type="button" id="botao-nova-tarefa" class="botao-nova">+ NOVA</button>
+        </div>
+
+        <form id="formulario-tarefa" class="nova-tarefa escondido">
+          <input type="text" id="campo-tarefa" placeholder="Nome da tarefa" maxlength="60" />
+          <button type="submit" aria-label="Salvar tarefa">OK</button>
+        </form>
+
+        <ul id="lista-tarefas" class="lista-tarefas"></ul>
+        <p id="lista-vazia" class="lista-vazia escondido">Nenhuma tarefa ainda. Toque em <b>+ NOVA</b> para criar a primeira.</p>
+      </section>
+
+      <p class="texto-ajuda" id="texto-recompensa">Recompensa ao concluir: +10 XP e Poção de foco ×1</p>
+    </div>
+
+    <div class="acoes-tela">
+      <button type="button" id="botao-iniciar-foco" class="botao-principal">▶️ INICIAR FOCO · 25 MIN</button>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/missoes.js"></script>
+</body>
+</html>

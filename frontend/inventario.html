@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Inventário</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/inventario.css" />
+</head>
+<body>
+
+  <!-- Tela 11 · Inventário (RF08) -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="missoes.html" aria-label="Voltar">‹</button>
+        <a href="perfil.html" class="marca" title="Meu perfil"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></a>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho">MOCHILA</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="conteudo-inventario">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">INVENTÁRIO</h1>
+        <p class="subtitulo-tela">Equipamentos e itens disponíveis</p>
+      </div>
+
+      <nav class="navegacao">
+        <a href="missoes.html">MISSÕES</a>
+        <a href="foco.html">FOCO</a>
+        <a href="inventario.html" class="pequeno aba-ativa">INVENTÁRIO</a>
+        <a href="conquistas.html" class="pequeno">CONQUISTAS</a>
+      </nav>
+
+      <section class="cartao personagem-ativo">
+        <img class="retrato" data-retrato src="img/deusa-suprema.png" alt="" />
+        <div class="evolucao">
+          <span class="nome-personagem" data-nome-personagem></span>
+          <div class="linha-nivel"><span data-titulo-nivel></span><span class="xp" data-xp></span></div>
+          <div class="barra"><div class="preenchimento" data-barra-xp style="width: 0%;"></div></div>
+        </div>
+      </section>
+
+      <!-- Espaços montados pelo inventario.js a partir das recompensas -->
+      <section class="cartao equipamentos" id="grade-itens"></section>
+
+      <section class="painel painel-item">
+        <div class="item-destaque">
+          <h2 id="nome-item-destaque"></h2>
+          <span class="estado escondido" id="selo-item"></span>
+        </div>
+        <p class="descricao-item" id="descricao-item-destaque"></p>
+        <p class="espacos-mochila" id="espacos-mochila"></p>
+      </section>
+    </div>
+
+    <div class="acoes-tela">
+      <a href="conquistas.html" class="botao-principal">VER CONQUISTAS →</a>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/inventario.js"></script>
+</body>
+</html>

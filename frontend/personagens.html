@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Escolha seu Personagem</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/personagens.css" />
+</head>
+<body>
+
+  <!-- Tela 03 · Personagem inicial (RF24; regra 1: selecione o personagem de início;
+       regra 9: a cada 10 níveis libera um personagem novo) -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" id="botao-voltar-personagem" data-voltar="missoes.html" aria-label="Voltar">‹</button>
+        <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></div>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho" id="info-cabecalho">ETAPA 2 DE 3</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">ESCOLHA SEU PERSONAGEM</h1>
+        <p class="subtitulo-tela">Seu herói ou vilão para lutar contra a distração.</p>
+      </div>
+
+      <!-- Preenchida pelo personagens.js a partir da lista PERSONAGENS (jogo.js) -->
+      <ul class="lista-personagens" id="lista-personagens"></ul>
+    </div>
+
+    <div class="acoes-tela">
+      <button type="button" class="botao-principal" id="botao-confirmar">CONFIRMAR SELEÇÃO</button>
+    </div>
+  </main>
+
+  <!-- Modelo de um item da lista (copiado pelo script) -->
+  <template id="modelo-personagem">
+    <li class="item-personagem">
+      <img class="retrato-grande" src="" alt="" />
+      <div class="info-personagem">
+        <span class="nome"></span>
+        <span class="classe"></span>
+        <p class="descricao"></p>
+      </div>
+      <span class="marcador-selecao"></span>
+    </li>
+  </template>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/personagens.js"></script>
+</body>
+</html>

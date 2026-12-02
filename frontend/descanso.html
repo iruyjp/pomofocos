@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Descanso</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/foco.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body>
+
+  <!-- Descanso (RF13): pausa de 5 min depois de cada bloco de foco;
+       depois de 4 blocos seguidos, pausa longa de 15 a 30 min. -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="missoes.html" aria-label="Voltar">‹</button>
+        <a href="perfil.html" class="marca" title="Meu perfil"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></a>
+      </div>
+      <div class="acoes-topo">
+        <span class="info-cabecalho">HORA DO DESCANSO</span>
+        <button type="button" class="botao-sair-app" data-sair aria-label="Sair do PomoFócos" title="Sair do PomoFócos"><svg class="icone-sair" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="conteudo">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">DESCANSO</h1>
+        <p class="subtitulo-tela">Respire, beba água e alongue. Pausas não dão nem tiram XP.</p>
+      </div>
+
+      <nav class="navegacao" id="opcoes-pausa">
+        <a href="#" data-minutos-pausa="5">CURTA 5</a>
+        <a href="#" data-minutos-pausa="15">LONGA 15</a>
+        <a href="#" data-minutos-pausa="20">LONGA 20</a>
+        <a href="#" data-minutos-pausa="30">LONGA 30</a>
+      </nav>
+
+      <section class="painel painel-cronometro">
+        <div class="cronometro">
+          <span class="estado" id="estado-pausa">☕ PAUSA CURTA</span>
+          <div class="relogio relogio-descanso" id="relogio-descanso">
+            <div class="tempo">
+              <span class="tempo-restante" id="tempo-descanso">05:00</span>
+              <span class="tempo-legenda" id="legenda-ciclo">BLOCO 1 DE 4</span>
+            </div>
+          </div>
+          <div class="blocos-ciclo" id="blocos-ciclo" aria-label="Blocos do ciclo">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p class="dica-cronometro" id="dica-pausa">A pausa longa libera depois de 4 blocos de foco seguidos.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="acoes-tela">
+      <div class="acoes-lado-a-lado">
+        <button type="button" class="botao-contorno" id="botao-pular">PULAR</button>
+        <button type="button" class="botao-principal" id="botao-proximo">PRÓXIMO FOCO</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/descanso.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoFócos - Recuperar Senha</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body>
+
+  <!-- Recuperar senha (RF11). Mesmo visual das telas 01 e 02. -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="index.html" aria-label="Voltar">‹</button>
+        <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></div>
+      </div>
+      <span class="info-cabecalho">RECUPERAR ACESSO</span>
+    </header>
+
+    <div class="conteudo">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">ESQUECEU A SENHA?</h1>
+        <p class="subtitulo-tela">Enviaremos um código para o e-mail cadastrado.</p>
+      </div>
+
+      <!-- Passo 1: e-mail -->
+      <form id="passo-email" class="painel painel-sombra" novalidate>
+        <div class="campo">
+          <label for="campo-email">EMAIL CADASTRADO</label>
+          <div class="entrada">
+            <span class="icone-campo">✉</span>
+            <input type="email" id="campo-email" placeholder="seu@email.com" required autocomplete="email" />
+          </div>
+        </div>
+        <p id="erro-email" class="mensagem-erro escondido" role="alert"></p>
+        <button type="submit" class="botao-principal">ENVIAR CÓDIGO</button>
+      </form>
+
+      <!-- Passo 2: código + senha nova -->
+      <form id="passo-codigo" class="painel painel-sombra escondido" novalidate>
+        <p class="texto-painel">Se existir uma conta com esse e-mail, o código chega em alguns minutos e vale por 30 minutos.</p>
+
+        <!-- Sem servidor de e-mail ainda: o código aparece aqui -->
+        <div id="caixa-demonstracao" class="caixa-demonstracao escondido">
+          <span>MODO DE DEMONSTRAÇÃO · SEM SERVIDOR DE E-MAIL</span>
+          <strong id="codigo-demonstracao">000000</strong>
+        </div>
+
+        <div class="campo">
+          <label for="campo-codigo">CÓDIGO</label>
+          <div class="entrada">
+            <span class="icone-campo">#</span>
+            <input type="text" id="campo-codigo" inputmode="numeric" maxlength="6" placeholder="6 dígitos" required />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="campo-nova-senha">NOVA SENHA</label>
+          <div class="entrada">
+            <span class="icone-campo">🔒</span>
+            <input type="password" id="campo-nova-senha" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password" />
+          </div>
+        </div>
+        <p id="erro-codigo" class="mensagem-erro escondido" role="alert"></p>
+        <button type="submit" class="botao-principal">SALVAR NOVA SENHA</button>
+      </form>
+    </div>
+
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/recuperar-senha.js"></script>
+</body>
+</html>

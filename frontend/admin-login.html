@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Não aparece nas buscas do Google e não tem link no app -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PomoFócos - Acesso da Equipe</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body>
+
+  <!-- Login administrativo (RF20): e-mail + senha → código de 6 dígitos (2FA) -->
+  <main class="tela-celular">
+
+
+    <header class="cabecalho-app">
+      <div class="grupo-marca">
+        <button type="button" class="botao-voltar" data-voltar="index.html" aria-label="Voltar">‹</button>
+        <div class="marca"><span class="icone-marca">⚔️</span><span>POMOFÓCOS</span></div>
+      </div>
+      <span class="info-cabecalho info-restrita">ÁREA RESTRITA</span>
+    </header>
+
+    <div class="conteudo">
+      <div class="apresentacao">
+        <h1 class="titulo-tela">ACESSO DA EQUIPE</h1>
+        <p class="subtitulo-tela">Painel administrativo. Não existe cadastro público aqui.</p>
+      </div>
+
+      <form id="etapa-senha" class="painel painel-sombra" novalidate>
+        <div class="campo">
+          <label for="campo-email-admin">EMAIL DA EQUIPE</label>
+          <div class="entrada">
+            <span class="icone-campo">🛡</span>
+            <input type="email" id="campo-email-admin" placeholder="nome@pomofocos.app" autocomplete="username" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="campo-senha-admin">SENHA</label>
+          <div class="entrada">
+            <span class="icone-campo">🔒</span>
+            <input type="password" id="campo-senha-admin" placeholder="Senha da equipe" autocomplete="current-password" />
+          </div>
+        </div>
+        <p id="erro-admin" class="mensagem-erro escondido" role="alert"></p>
+        <button type="submit" class="botao-principal">CONTINUAR</button>
+        <p class="texto-ajuda">5 tentativas erradas bloqueiam o acesso por 15 minutos.</p>
+      </form>
+
+      <form id="etapa-codigo" class="painel painel-sombra escondido" novalidate>
+        <h2 class="titulo-painel">VERIFICAÇÃO EM 2 ETAPAS</h2>
+        <p class="texto-painel">Digite o código de 6 dígitos do seu app autenticador.</p>
+
+        <!-- Sem servidor ainda: o código aparece aqui -->
+        <div class="caixa-demonstracao">
+          <span>MODO DE DEMONSTRAÇÃO · CÓDIGO</span>
+          <strong id="codigo-2fa">000000</strong>
+        </div>
+
+        <div class="caixas-codigo">
+          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 1" />
+          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 2" />
+          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 3" />
+          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 4" />
+          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 5" />
+          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 6" />
+        </div>
+        <p id="erro-codigo" class="mensagem-erro escondido" role="alert"></p>
+        <button type="submit" class="botao-principal">ENTRAR NO PAINEL</button>
+        <button type="button" id="voltar-etapa-senha" class="botao-contorno">VOLTAR</button>
+      </form>
+    </div>
+
+    <div class="acoes-tela">
+      <p class="texto-ajuda">Sessão expira após 30 min sem uso · todos os acessos são registrados</p>
+    </div>
+  </main>
+
+  <script src="js/armazenamento.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>
