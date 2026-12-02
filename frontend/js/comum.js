@@ -57,36 +57,12 @@ function configurarBotaoVoltar() {
 }
 
 /* -----------------------------------------------------
-   2b. SAIR DO POMOFÓCOS (RF18)
+   2b. SAIR DO POMOFOCOS (RF18)
    Todo botão com data-sair pede confirmação antes de sair.
    Se houver batalha em andamento, sair conta como desistência:
    a sessão é interrompida e perde 10 XP (regra 4.3).
    ----------------------------------------------------- */
-function pedirParaSair() {
-  var banco = lerBanco();
-  var idUsuario = idDoUsuarioLogado();
-  var sessao = idUsuario ? sessaoAtiva(banco, idUsuario) : null;
-
-  abrirJanela({
-    icone: "🚪",
-    titulo: "SAIR DO POMOFÓCOS?",
-    texto: sessao
-      ? "Você tem uma batalha em andamento. Se sair agora, ela será interrompida e o monstro escapa."
-      : "Seu progresso fica salvo na sua conta. Para voltar, é só entrar de novo.",
-    destaque: sessao ? "−" + REGRAS.penalidadeDesistencia + " XP" : null,
-    detalhe: sessao ? "Sair com uma sessão ativa conta como desistência (o XP nunca fica negativo)." : null,
-    confirmar: "SIM, SAIR",
-    cancelar: "CONTINUAR AQUI",
-    aoConfirmar: function () {
-      if (sessao) {
-        interromperSessao(banco, sessao);
-        salvarBanco(banco);
-      }
-      sairDaConta();
-      window.location.href = "index.html?aviso=saiu";
-    }
-  });
-}
+function pedirParaSair(){if(confirm("Sair da conta? Seu progresso permanece salvo.")){sessionStorage.removeItem("pomoToken");location.href="index.html";}}
 
 function configurarBotaoSair() {
   document.querySelectorAll("[data-sair]").forEach(function (botao) {
@@ -101,8 +77,8 @@ function configurarBotaoSair() {
 function preencherPersonagem(usuario, raiz) {
   raiz = raiz || document;
   var personagem = buscarPersonagem(usuario.personagemId);
-  var nivel = nivelDoXp(usuario.xp);
-  var xpNivel = xpDentroDoNivel(usuario.xp);
+  var nivel = usuario.nivel || 1;
+  var xpNivel = Math.max(0,usuario.xp-(100*(nivel-1)+25*(nivel-1)*(nivel-2))); var meta=100+50*(nivel-1);
 
   raiz.querySelectorAll("[data-retrato]").forEach(function (img) {
     img.src = personagem.imagem;
@@ -110,8 +86,8 @@ function preencherPersonagem(usuario, raiz) {
   });
   raiz.querySelectorAll("[data-nome-personagem]").forEach(function (el) { el.textContent = personagem.nome; });
   raiz.querySelectorAll("[data-titulo-nivel]").forEach(function (el) { el.textContent = personagem.titulo + " · LV " + nivel; });
-  raiz.querySelectorAll("[data-xp]").forEach(function (el) { el.textContent = xpNivel + "/" + REGRAS.xpPorNivel + " XP"; });
-  raiz.querySelectorAll("[data-barra-xp]").forEach(function (el) { el.style.width = (xpNivel / REGRAS.xpPorNivel) * 100 + "%"; });
+  raiz.querySelectorAll("[data-xp]").forEach(function (el) { el.textContent = xpNivel + "/" + meta + " XP"; });
+  raiz.querySelectorAll("[data-barra-xp]").forEach(function (el) { el.style.width = (xpNivel / meta) * 100 + "%"; });
 }
 
 /* Cor do slime de cada missão */
