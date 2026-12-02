@@ -1,0 +1,11 @@
+import { Router, RequestHandler } from "express";
+import { cadastrar, entrar, nomeValido, perfil } from "../services/auth.service";
+import { autenticar } from "../middlewares/auth.middleware";
+import { prisma } from "../config/database";
+const router=Router();
+const wrap=(fn:RequestHandler):RequestHandler=>(req,res,next)=>{Promise.resolve(fn(req,res,next)).catch(next);};
+router.post("/cadastro",wrap(async(req,res)=>{res.status(201).json(await cadastrar(req.body??{}));}));
+router.post("/login",wrap(async(req,res)=>{res.json(await entrar(req.body??{}));}));
+router.get("/perfil",autenticar,wrap(async(_req,res)=>{res.json(await prisma.usuario.findUnique({where:{id:res.locals.usuarioId},select:perfil}));}));
+router.patch("/perfil",autenticar,wrap(async(req,res)=>{res.json(await prisma.usuario.update({where:{id:res.locals.usuarioId},data:{nome:nomeValido(req.body?.nome)},select:perfil}));}));
+export default router;
