@@ -62,7 +62,7 @@
             <thead><tr><th>Usuário</th><th>Status</th><th>Nível</th><th>XP</th><th>Sessões</th><th></th></tr></thead>
             <tbody id="tabela-usuarios"></tbody>
           </table>
-          <p class="texto-ajuda">Bloquear, resetar XP e excluir pedem confirmação e motivo, e ficam na auditoria.</p>
+          <p class="texto-ajuda">Bloqueio e reset de XP exigem confirmação.</p>
         </div>
       </section>
 
@@ -72,7 +72,7 @@
           <div class="painel">
             <h2 class="titulo-painel">MONSTROS</h2>
             <table class="tabela-admin">
-              <thead><tr><th>Monstro</th><th>Nível mínimo</th><th>Status</th><th></th></tr></thead>
+              <thead><tr><th>Monstro</th><th>Duração</th><th>Status</th><th></th></tr></thead>
               <tbody id="tabela-missoes"></tbody>
             </table>
           </div>
@@ -101,12 +101,12 @@
       <section id="secao-recompensas" class="secao-admin escondido">
         <div class="duas-colunas">
           <div class="painel">
-            <h2 class="titulo-painel">ITENS POR NÍVEL</h2>
+            <h2 class="titulo-painel">RECOMPENSAS POR MISSÃO</h2>
             <table class="tabela-admin">
-              <thead><tr><th>Item</th><th>Ganha no</th><th>Jogadores com o item</th><th></th></tr></thead>
+              <thead><tr><th>Item</th><th>Raridade</th><th>Missão</th><th></th></tr></thead>
               <tbody id="tabela-recompensas"></tbody>
             </table>
-            <p class="texto-ajuda">A Poção de foco vem de cada missão concluída e não pode ser excluída.</p>
+            <p class="texto-ajuda">Itens são concedidos ao concluir a missão vinculada.</p>
           </div>
           <form class="painel" id="formulario-recompensa" novalidate>
             <h2 class="titulo-painel" id="titulo-formulario-recompensa">NOVO ITEM</h2>
@@ -160,7 +160,7 @@
     </div>
   </main>
 
-  <script src="js/armazenamento.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/jogo.js"></script>
   <script src="js/comum.js"></script>
   <script src="js/admin-painel.js"></script>
