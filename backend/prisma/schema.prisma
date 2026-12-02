@@ -17,6 +17,14 @@ model Usuario {
   streak    Int      @default(0)
   criadoEm  DateTime @default(now())
 
+  bloqueado Boolean @default(false)
+  ultimoDiaFoco DateTime? @db.Date
+  configuracao Configuracao?
+  personagemId String?
+  personagem Personagem? @relation(fields: [personagemId], references: [id])
+  conquistas UsuarioConquista[]
+  tokensRedefinicao TokenRedefinicao[]
+
   tarefas    Tarefa[]
   sessoes    SessaoFoco[]
   inventario ItemInventario[]
@@ -36,10 +44,14 @@ model Tarefa {
   id        String   @id @default(uuid())
   titulo    String
   status    String   @default("pendente")
+  descricao String?
+  criadoEm DateTime @default(now())
+  concluidoEm DateTime?
   usuarioId String
   usuario   Usuario  @relation(fields: [usuarioId], references: [id])
 
   sessoes SessaoFoco[]
+  @@index([usuarioId, status])
 }
 
 model Missao {
@@ -48,8 +60,10 @@ model Missao {
   dificuldade  String   // Fácil | Médio | Difícil | Chefe
   duracaoMin   Int
   duracaoMax   Int
-  administradorId String
-  administrador   Administrador @relation(fields: [administradorId], references: [id])
+  codigo String? @unique
+  ativa Boolean @default(true)
+  administradorId String?
+  administrador   Administrador? @relation(fields: [administradorId], references: [id])
 
   sessoes     SessaoFoco[]
   recompensas Recompensa[]
@@ -59,10 +73,11 @@ model Recompensa {
   id              String  @id @default(uuid())
   nome            String
   raridade        String
+  codigo String? @unique
   missaoId        String?
   missao          Missao? @relation(fields: [missaoId], references: [id])
-  administradorId String
-  administrador   Administrador @relation(fields: [administradorId], references: [id])
+  administradorId String?
+  administrador   Administrador? @relation(fields: [administradorId], references: [id])
 
   itens ItemInventario[]
 }
@@ -72,6 +87,8 @@ model SessaoFoco {
   duracaoMin   Int
   estado       String   @default("em_andamento") // em_andamento | concluida | interrompida
   xpGerado     Int      @default(0)
+  focoSegundos Int @default(0)
+  pausas Pausa[]
   iniciadaEm   DateTime @default(now())
   finalizadaEm DateTime?
 
@@ -83,6 +100,8 @@ model SessaoFoco {
 
   missaoId String?
   missao   Missao? @relation(fields: [missaoId], references: [id])
+  @@index([usuarioId, iniciadaEm])
+  @@index([usuarioId, missaoId, estado, finalizadaEm])
 }
 
 model ItemInventario {
@@ -91,6 +110,60 @@ model ItemInventario {
   recompensaId String
   recompensa   Recompensa @relation(fields: [recompensaId], references: [id])
   obtidoEm     DateTime   @default(now())
+  quantidade Int @default(1)
 
   @@id([usuarioId, recompensaId])
+}
+
+model Configuracao {
+  usuarioId String @id
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tempoFoco Int @default(25)
+  tempoPausa Int @default(5)
+  notificacoes Boolean @default(true)
+  som Boolean @default(true)
+}
+
+model Pausa {
+  id String @id @default(uuid())
+  sessaoId String
+  sessao SessaoFoco @relation(fields: [sessaoId], references: [id], onDelete: Cascade)
+  duracaoMin Int
+  iniciadaEm DateTime @default(now())
+  finalizadaEm DateTime?
+  @@index([sessaoId])
+}
+
+model Personagem {
+  id String @id @default(uuid())
+  nome String @unique
+  imagem String?
+  usuarios Usuario[]
+}
+
+model Conquista {
+  id String @id @default(uuid())
+  codigo String @unique
+  nome String
+  descricao String
+  usuarios UsuarioConquista[]
+}
+
+model UsuarioConquista {
+  usuarioId String
+  conquistaId String
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  conquista Conquista @relation(fields: [conquistaId], references: [id])
+  obtidaEm DateTime @default(now())
+  @@id([usuarioId, conquistaId])
+}
+
+model TokenRedefinicao {
+  id String @id @default(uuid())
+  usuarioId String
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tokenHash String @unique
+  expiraEm DateTime
+  usadoEm DateTime?
+  @@index([usuarioId])
 }
