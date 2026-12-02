@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/index.css" />
 </head>
-<body>
+<body class="auth-page">
 
   <!-- Tela 02 · Login (RF01). É a primeira tela do app, por isso não tem "voltar". -->
   <main class="tela-celular">
@@ -26,10 +26,10 @@
 
       <form id="formulario-login" class="painel painel-sombra painel-login" novalidate>
         <div class="campo">
-          <label for="campo-usuario">NOME DE USUÁRIO</label>
+          <label for="campo-usuario">E-MAIL</label>
           <div class="entrada">
             <span class="icone-campo">👤</span>
-            <input type="text" id="campo-usuario" placeholder="Digite seu usuário ou e-mail" required autocomplete="username" />
+            <input type="email" id="campo-usuario" placeholder="Seu e-mail" required autocomplete="username" />
           </div>
         </div>
 
@@ -46,7 +46,7 @@
         <button type="submit" class="botao-principal">ENTRAR</button>
 
         <!-- RF19: entrar com o Google (botão oficial, ver js/google.js) -->
-        <div class="divisor-ou"><span>ou</span></div>
+        
         <div id="botao-google" class="area-google"></div>
 
         <a href="recuperar-senha.html" class="link-esqueci">Esqueci minha senha</a>
