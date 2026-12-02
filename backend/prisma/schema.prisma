@@ -17,6 +17,7 @@ model Usuario {
   streak    Int      @default(0)
   criadoEm  DateTime @default(now())
 
+  tokenVersao Int @default(0)
   bloqueado Boolean @default(false)
   ultimoDiaFoco DateTime? @db.Date
   configuracao Configuracao?
