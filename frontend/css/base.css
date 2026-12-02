@@ -151,7 +151,7 @@ input {
 }
 
 /* -----------------------------------------------------
-   5. CABEÇALHO (marca POMOFÓCOS + texto da etapa)
+   5. CABEÇALHO (marca POMOFOCOS + texto da etapa)
    ----------------------------------------------------- */
 .cabecalho-app {
   height: 58px;
@@ -589,7 +589,7 @@ input {
 }
 
 
-/* Botão "Sair do PomoFócos" (RF18) — no topo das telas do jogo,
+/* Botão "Sair do POMOFOCOS" (RF18) — no topo das telas do jogo,
    ao lado da informação do cabeçalho. Mesmo tamanho do voltar. */
 .cabecalho-app .acoes-topo {
   display: flex;
@@ -830,3 +830,5 @@ button:focus-visible {
   flex-shrink: 0;
   display: block;
 }
+
+[hidden],.escondido{display:none!important}body{background:radial-gradient(ellipse at top,#252044,#090b18 65%);}.tela-celular{height:auto;min-height:100dvh;max-width:680px;overflow:visible}.conteudo{padding:20px clamp(16px,4vw,32px);gap:18px}.acoes-tela{position:relative;margin-top:auto}.cabecalho-app{white-space:normal;gap:12px;height:auto;min-height:64px;flex-wrap:wrap}.entrada{min-height:50px;height:auto}.entrada input{font-size:16px;width:100%}.painel{padding:clamp(16px,4vw,26px);gap:16px}.botao-principal,.botao-contorno{min-height:48px;height:auto;padding:12px;white-space:normal;text-align:center}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:2px solid var(--cor-lilas);outline-offset:3px}.auth-page .tela-celular{max-width:520px;min-height:0;border-radius:24px}.auth-page .conteudo{padding:24px clamp(20px,5vw,40px)}.auth-page .titulo-tela{font-size:38px}.auth-page .painel{border:1px solid var(--cor-borda)}.auth-page .acoes-tela{background:transparent;border:0}@media(max-width:499px){body{padding:0}.tela-celular,.auth-page .tela-celular{border-radius:0;min-height:100dvh;max-width:100%}}@media(min-width:500px){.tela-celular{min-height:calc(100dvh - 48px);border-radius:20px}}
