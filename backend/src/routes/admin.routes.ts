@@ -1,0 +1,17 @@
+import {Router,RequestHandler} from "express";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import {prisma} from "../config/database";
+import {ApiError,emailValido,senhaValida,secret} from "../services/auth.service";
+const r=Router();
+const wrap=(f:RequestHandler):RequestHandler=>(q,s,n)=>{Promise.resolve(f(q,s,n)).catch(n);};
+const hits=new Map<string,{n:number,t:number}>();
+r.post("/login",wrap(async(q,s)=>{const now=Date.now(),key=q.ip??"unknown";for(const [k,v] of hits)if(v.t<now)hits.delete(k);if(!hits.has(key)&&hits.size>=10000)throw new ApiError(429,"Tente novamente");const h=hits.get(key)??{n:0,t:now+60000};h.n++;hits.set(key,h);if(h.n>10)throw new ApiError(429,"Tente novamente");const a=await prisma.administrador.findUnique({where:{email:emailValido(q.body?.email)}});if(!a||!await bcrypt.compare(senhaValida(q.body?.senha),a.senhaHash))throw new ApiError(401,"Credenciais inválidas");s.json({token:jwt.sign({tipo:"admin"},secret(),{subject:a.id,algorithm:"HS256",issuer:"pomofocos",audience:"pomofocos-admin",expiresIn:"1h"})});}));
+r.use((q,s,n)=>{let id:string;try{const p=jwt.verify(q.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1]??"",secret(),{algorithms:["HS256"],issuer:"pomofocos",audience:"pomofocos-admin"});if(typeof p==="string"||p.tipo!=="admin"||!p.sub)throw new Error();id=p.sub;}catch{n(new ApiError(401,"Acesso administrativo necessário"));return;}prisma.administrador.findUnique({where:{id}}).then(a=>{if(!a){n(new ApiError(401,"Acesso inválido"));return;}s.locals.adminId=id;n();}).catch(n);});
+r.get("/usuarios",wrap(async(_q,s)=>{s.json(await prisma.usuario.findMany({select:{id:true,nome:true,email:true,bloqueado:true,xp:true,nivel:true},take:200}));}));
+r.patch("/usuarios/:id/bloqueio",wrap(async(q,s)=>{if(typeof q.body?.bloqueado!=="boolean")throw new ApiError(400,"Bloqueio inválido");const x=await prisma.usuario.updateMany({where:{id:q.params.id},data:{bloqueado:q.body.bloqueado,tokenVersao:{increment:1}}});if(!x.count)throw new ApiError(404,"Usuário não encontrado");s.status(204).end();}));
+r.get("/missoes",wrap(async(_q,s)=>{s.json(await prisma.missao.findMany({include:{recompensas:true}}));}));
+r.patch("/missoes/:id",wrap(async(q,s)=>{if(typeof q.body?.ativa!=="boolean")throw new ApiError(400,"Estado inválido");const x=await prisma.missao.updateMany({where:{id:q.params.id},data:{ativa:q.body.ativa}});if(!x.count)throw new ApiError(404,"Missão não encontrada");s.status(204).end();}));
+r.get("/recompensas",wrap(async(_q,s)=>{s.json(await prisma.recompensa.findMany());}));
+r.patch("/recompensas/:id",wrap(async(q,s)=>{const b=q.body??{};if(typeof b.nome!=="string"||!b.nome.trim()||b.nome.length>100||!["comum","raro","épico","lendário"].includes(b.raridade))throw new ApiError(400,"Recompensa inválida");const x=await prisma.recompensa.updateMany({where:{id:q.params.id},data:{nome:b.nome.trim(),raridade:b.raridade}});if(!x.count)throw new ApiError(404,"Recompensa não encontrada");s.status(204).end();}));
+export default r;
