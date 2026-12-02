@@ -7,13 +7,13 @@ import {calcularXP,calcularNivel} from "../services/xp.service";
 const r=Router();r.use(autenticar);
 const wrap=(f:RequestHandler):RequestHandler=>(q,s,n)=>{Promise.resolve(f(q,s,n)).catch(n);};
 const active=["em_andamento","pausada"];
-const day=(d:Date)=>new Intl.DateTimeFormat("en-CA",{timeZone:process.env.APP_TIMEZONE||"America/Campo_Grande",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const dayKey=(d:Date)=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:process.env.APP_TIMEZONE||"America/Campo_Grande",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);return p.find(x=>x.type==="year")!.value+"-"+p.find(x=>x.type==="month")!.value+"-"+p.find(x=>x.type==="day")!.value;};
 async function locked<T>(uid:string,fn:(tx:Prisma.TransactionClient)=>Promise<T>){return prisma.$transaction(async tx=>{await tx.$queryRaw`SELECT id FROM "Usuario" WHERE id = ${uid} FOR UPDATE`;return fn(tx);});}
 r.get("/",wrap(async(q,s)=>{s.json(await prisma.sessaoFoco.findMany({where:{usuarioId:s.locals.usuarioId},include:{pausas:true},orderBy:{iniciadaEm:"desc"},take:100}));}));
 r.post("/",wrap(async(q,s)=>{const uid=s.locals.usuarioId as string,b=q.body??{};if(![25,50,75,100].includes(b.duracaoMin))throw new ApiError(400,"Duração inválida");
 const result=await locked(uid,async tx=>{
 if(await tx.sessaoFoco.findFirst({where:{usuarioId:uid,estado:{in:active}}}))throw new ApiError(409,"Sessão ativa");
+if((b.tarefaId!=null&&typeof b.tarefaId!=="string")||(b.missaoId!=null&&typeof b.missaoId!=="string"))throw new ApiError(400,"Identificador inválido");
 if(b.tarefaId&&!(await tx.tarefa.findFirst({where:{id:b.tarefaId,usuarioId:uid}})))throw new ApiError(404,"Tarefa não encontrada");
 if(b.missaoId){const m=await tx.missao.findFirst({where:{id:b.missaoId,ativa:true}});if(!m||m.duracaoMin!==b.duracaoMin)throw new ApiError(400,"Missão inválida");if(m.codigo==="lich"){const rows=await tx.sessaoFoco.findMany({where:{usuarioId:uid,estado:"concluida",finalizadaEm:{gte:new Date(Date.now()-48*3600000)},missao:{codigo:{in:["slime","golem","dragao"]}}},include:{missao:true}});if(new Set(rows.filter(x=>x.finalizadaEm&&dayKey(x.finalizadaEm)===dayKey(new Date())).map(x=>x.missao?.codigo)).size!==3)throw new ApiError(403,"Lich bloqueado");}}
 return tx.sessaoFoco.create({data:{usuarioId:uid,duracaoMin:b.duracaoMin,tarefaId:b.tarefaId||null,missaoId:b.missaoId||null}});});s.status(201).json(result);}));
