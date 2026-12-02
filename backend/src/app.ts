@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes";
-import sessaoRoutes from "./routes/sessao.routes";
 import { errorHandler } from "./middlewares/error.middleware";
 
 export const app = express();
