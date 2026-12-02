@@ -1,14 +1,32 @@
-import { useState } from "react";
-
-export default function App() {
-  const [xp] = useState(0);
-  const [nivel] = useState(1);
-
-  return (
-    <main style={{ fontFamily: "sans-serif", padding: 24 }}>
-      <h1>PomoFocos ⚔️</h1>
-      <p>XP: {xp} · Nível: {nivel}</p>
-      <p>Boilerplate inicial — conecte à API em http://localhost:3333</p>
-    </main>
-  );
+import {useEffect,useState} from "react";
+import type {FormEvent} from "react";
+import "./temp.css";
+const base=(import.meta.env.VITE_API_URL||"http://localhost:3333/api").replace(/\/$/,"");
+type Profile={nome:string;xp:number;nivel:number;streak:number};
+type Mission={id:string;nome:string;duracaoMin:number;codigo:string};
+type Session={id:string;estado:string;duracaoMin:number;iniciadaEm:string;focoSegundos:number;pausas?:{iniciadaEm:string;finalizadaEm:string|null}[]};
+type Task={id:string;titulo:string;status:string};
+type Item={quantidade:number;recompensa:{nome:string;raridade:string}};
+type Achievement={id:string;nome:string;descricao:string;usuarios:unknown[]};
+export default function App(){
+ const [token,setToken]=useState(()=>sessionStorage.getItem("pomoToken")||"");
+ const [profile,setProfile]=useState<Profile|null>(null),[missions,setMissions]=useState<Mission[]>([]),[session,setSession]=useState<Session|null>(null),[tasks,setTasks]=useState<Task[]>([]),[items,setItems]=useState<Item[]>([]),[achievements,setAchievements]=useState<Achievement[]>([]);
+ const [mode,setMode]=useState("login"),[tab,setTab]=useState("foco"),[nome,setNome]=useState(""),[email,setEmail]=useState(""),[senha,setSenha]=useState(""),[duration,setDuration]=useState(25),[pause,setPause]=useState(5),[mission,setMission]=useState(""),[task,setTask]=useState(""),[taskId,setTaskId]=useState(""),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[now,setNow]=useState(Date.now());
+ async function api<T>(path:string,method="GET",body?:unknown,auth=token):Promise<T>{const res=await fetch(base+path,{method,headers:{"Content-Type":"application/json",...(auth?{Authorization:"Bearer "+auth}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||"Erro HTTP "+res.status);}return res.status===204?undefined as T:res.json();}
+ async function refresh(auth=token){const [p,m,s,t,i,a]=await Promise.all([api<Profile>("/auth/perfil","GET",undefined,auth),api<Mission[]>("/jogador/missoes","GET",undefined,auth),api<Session[]>("/sessoes","GET",undefined,auth),api<Task[]>("/tarefas","GET",undefined,auth),api<Item[]>("/jogador/inventario","GET",undefined,auth),api<Achievement[]>("/jogador/conquistas","GET",undefined,auth)]);setProfile(p);setMissions(m);setSession(s.find(x=>["em_andamento","pausada"].includes(x.estado))||null);setTasks(t);setItems(i);setAchievements(a);}
+ async function run(fn:()=>Promise<void>){setBusy(true);setError("");setNotice("");try{await fn();}catch(e){setError(e instanceof Error?e.message:"Falha inesperada");}finally{setBusy(false);}}
+ useEffect(()=>{if(token)void run(()=>refresh(token));},[token]);
+ useEffect(()=>{const id=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(id);},[]);
+ async function login(e:FormEvent){e.preventDefault();await run(async()=>{if(mode==="cadastro"){await api("/auth/cadastro","POST",{nome,email,senha},"");setMode("login");setNotice("Conta criada. Faça login.");return;}const r=await api<{token:string}>("/auth/login","POST",{email,senha},"");sessionStorage.setItem("pomoToken",r.token);setToken(r.token);setSenha("");});}
+ function logout(){sessionStorage.removeItem("pomoToken");setToken("");setProfile(null);setSession(null);setTasks([]);setItems([]);setAchievements([]);setMissions([]);setError("");}
+ const elapsed=session?Math.max(0,Math.floor((now-Date.parse(session.iniciadaEm)-(session.pausas||[]).reduce((sum,p)=>sum+Math.max(0,(p.finalizadaEm?Date.parse(p.finalizadaEm):now)-Date.parse(p.iniciadaEm)),0))/1000)):0;
+ const remaining=session?Math.max(0,session.duracaoMin*60-elapsed):duration*60;
+ const clock=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+ async function action(name:string,body?:unknown){await run(async()=>{await api("/sessoes/"+session!.id+"/"+name,"POST",body);await refresh();if(name==="concluir"||name==="interromper")setNotice("Sessão registrada! Confira seu progresso.");});}
+ return <main><header><h1>⚔ POMOFOCOS</h1><small>Ambiente temporário de testes</small>{token&&<button onClick={logout}>Sair</button>}</header>{error&&<p role="alert" className="error">{error}</p>}{notice&&<p role="status" className="notice">{notice}</p>}
+ {!token?<form className="panel login" onSubmit={login}><h2>{mode==="login"?"Entrar na aventura":"Criar conta"}</h2>{mode==="cadastro"&&<input required placeholder="Nome" value={nome} onChange={e=>setNome(e.target.value)}/>}<input required type="email" placeholder="E-mail" value={email} onChange={e=>setEmail(e.target.value)}/><input required type="password" minLength={8} placeholder="Senha" value={senha} onChange={e=>setSenha(e.target.value)}/><button disabled={busy}>{mode==="login"?"Entrar":"Cadastrar"}</button><button type="button" onClick={()=>setMode(mode==="login"?"cadastro":"login")}>{mode==="login"?"Criar conta":"Já tenho conta"}</button></form>:<><section className="panel hero"><div className="avatar">🛡️</div><div><h2>{profile?.nome||"Herói"}</h2><p>Nível {profile?.nivel??1} · {profile?.xp??0} XP · 🔥 {profile?.streak??0} dias</p></div></section><nav>{["foco","tarefas","inventário","conquistas"].map(t=><button className={tab===t?"selected":""} key={t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
+ {tab==="foco"&&<section className="panel focus"><h2>{session?"Batalha em andamento":"Pronto para a batalha"}</h2><div className="clock">{clock}</div><p>{session?.estado||"Escolha seu tempo de foco"}</p>{!session?<><div className="choices">{[25,50,75,100].map(d=><button key={d} className={duration===d?"selected":""} onClick={()=>{setDuration(d);setMission("");}}>{d}m</button>)}</div><label>Missão<select value={mission} onChange={e=>{setMission(e.target.value);const m=missions.find(x=>x.id===e.target.value);if(m)setDuration(m.duracaoMin);}}><option value="">Foco livre</option>{missions.map(m=><option key={m.id} value={m.id}>{m.nome} — {m.duracaoMin} min</option>)}</select></label><label>Tarefa<select value={taskId} onChange={e=>setTaskId(e.target.value)}><option value="">Nenhuma</option>{tasks.filter(t=>t.status!=="concluida").map(t=><option key={t.id} value={t.id}>{t.titulo}</option>)}</select></label><button disabled={busy} onClick={()=>run(async()=>{await api("/sessoes","POST",{duracaoMin:duration,missaoId:mission||null,tarefaId:taskId||null});await refresh();})}>Iniciar foco</button></>:<><label>Intervalo<select value={pause} onChange={e=>setPause(Number(e.target.value))}>{[5,10,15].map(n=><option key={n}>{n}</option>)}</select></label><div className="choices">{session.estado==="pausada"?<button disabled={busy} onClick={()=>action("retomar")}>Retomar</button>:<button disabled={busy} onClick={()=>action("pausar",{duracaoMin:pause})}>Pausar</button>}<button disabled={busy||remaining>0} onClick={()=>action("concluir")}>Concluir</button><button disabled={busy} onClick={()=>{if(confirm("Interromper a sessão?"))void action("interromper");}}>Desistir</button></div></>}</section>}
+ {tab==="tarefas"&&<section className="panel"><h2>Tarefas</h2><form onSubmit={e=>{e.preventDefault();void run(async()=>{await api("/tarefas","POST",{titulo:task});setTask("");await refresh();});}}><input required value={task} onChange={e=>setTask(e.target.value)} placeholder="Nova tarefa"/><button disabled={busy}>Adicionar</button></form>{tasks.map(t=><article key={t.id}><span>{t.titulo} · {t.status}</span><button disabled={busy} onClick={()=>run(async()=>{await api("/tarefas/"+t.id,"PATCH",{status:t.status==="concluida"?"pendente":"concluida"});await refresh();})}>✓</button><button disabled={busy} onClick={()=>run(async()=>{await api("/tarefas/"+t.id,"DELETE");await refresh();})}>Excluir</button></article>)}</section>}
+ {tab==="inventário"&&<section className="panel"><h2>Inventário</h2>{items.length?items.map((i,k)=><article key={k}>🎁 {i.recompensa.nome} · {i.recompensa.raridade} × {i.quantidade}</article>):<p>Nenhuma recompensa ainda.</p>}</section>}
+ {tab==="conquistas"&&<section className="panel"><h2>Conquistas</h2>{achievements.length?achievements.map(a=><article key={a.id}>{a.usuarios.length?"🏆":"🔒"} {a.nome} — {a.descricao}</article>):<p>Catálogo ainda não cadastrado.</p>}</section>}<button disabled={busy} onClick={()=>run(()=>refresh())}>Atualizar dados</button></>}<footer>API: {base}</footer></main>;
 }
