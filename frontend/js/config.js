@@ -1,7 +1,1 @@
-var CONFIG = { apiUrl: "https://pomofocos-api.onrender.com/api", googleClientId: "" };
-async function apiPomo(path, method = "GET", body, token = sessionStorage.getItem("pomoToken")) {
- const response = await fetch(CONFIG.apiUrl + path, {method, headers: {"Content-Type":"application/json", ...(token ? {Authorization:"Bearer "+token} : {})}, ...(body === undefined ? {} : {body:JSON.stringify(body)})});
- const data = response.status === 204 ? null : await response.json().catch(()=>null);
- if (!response.ok) throw new Error(data?.error || data?.message || "Erro HTTP "+response.status);
- return data;
-}
+var CONFIG={apiUrl:"/api",googleClientId:""};async function apiPomo(path,method="GET",body,token=sessionStorage.getItem("pomoToken")){let response;try{response=await fetch(CONFIG.apiUrl+path,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}catch(e){throw new Error("Não foi possível conectar ao servidor. Tente novamente.");}const data=response.status===204?null:await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.error||data?.message||"Erro HTTP "+response.status);if(response.status!==204&&data===null)throw new Error("Resposta inválida do servidor");return data;}
