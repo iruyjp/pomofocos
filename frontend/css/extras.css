@@ -1,0 +1,496 @@
+/* =====================================================
+   EXTRAS.CSS
+   Estilo das telas que NÃO estão no Figma, mas que o
+   documento de requisitos pede. Usam as mesmas cores,
+   fontes e componentes das 12 telas do Figma:
+     recuperar-senha, descanso, subiu-nivel,
+     sessao-existente, perfil, admin-login, admin-painel
+   ===================================================== */
+
+.centralizado {
+  text-align: center;
+}
+
+.titulo-painel {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+.texto-painel {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.emoji-grande {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.titulo-dourado {
+  color: var(--cor-dourado-texto);
+}
+
+/* ---------- Descanso ---------- */
+.relogio-descanso {
+  --cor-anel: var(--cor-verde);
+}
+
+.blocos-ciclo {
+  display: flex;
+  gap: 8px;
+}
+
+.blocos-ciclo span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-cartao-fundo);
+}
+
+.blocos-ciclo span.feito {
+  background: var(--cor-roxo);
+}
+
+/* ---------- Subiu de nível ---------- */
+.numeros-nivel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: var(--fonte-pixel);
+}
+
+.nivel-antigo {
+  font-size: 28px;
+  color: var(--cor-texto-suave);
+}
+
+.seta-nivel {
+  font-size: 28px;
+  color: var(--cor-lilas);
+}
+
+.nivel-novo {
+  font-size: 56px;
+  color: var(--cor-dourado-texto);
+  animation: crescer 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes crescer {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.premio {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.premio-dourado {
+  border-color: var(--cor-dourado);
+}
+
+.emoji-premio {
+  font-size: 32px;
+}
+
+.premio strong {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.05;
+}
+
+.premio p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Sessão existente ---------- */
+.consequencia-sessao {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.consequencia-sessao .imagem-monstro {
+  width: 49px;
+  height: 49px;
+}
+
+.consequencia-sessao strong {
+  color: var(--cor-texto);
+  font-size: 19px;
+}
+
+/* ---------- Perfil ---------- */
+.linha-opcao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Interruptor feito só com CSS em cima do checkbox */
+.interruptor {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 999px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.interruptor::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cor-texto-suave);
+  transition: transform 0.2s;
+}
+
+.interruptor:checked {
+  background: var(--cor-roxo);
+  border-color: var(--cor-roxo);
+}
+
+.interruptor:checked::after {
+  transform: translateX(18px);
+  background: var(--cor-texto);
+}
+
+.linha-menu {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.linha-menu span {
+  color: var(--cor-texto-suave);
+}
+
+.linha-perigo {
+  color: var(--cor-rosa);
+}
+
+/* ---------- Login administrativo ---------- */
+.info-restrita {
+  color: var(--cor-rosa) !important;
+}
+
+.caixas-codigo {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.digito-codigo {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  text-align: center;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  outline: none;
+  font-family: var(--fonte-pixel);
+  font-size: 30px;
+}
+
+.digito-codigo:focus {
+  border-color: var(--cor-roxo);
+}
+
+/* ---------- Painel administrativo (moldura larga) ---------- */
+.tela-celular.tela-larga {
+  max-width: 1000px;
+  height: auto;
+  min-height: 640px;
+  padding-bottom: 24px;
+}
+
+.acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.botao-sair {
+  width: auto;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 18px;
+}
+
+.secao-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grade-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.numero {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--fonte-pixel);
+}
+
+.numero span {
+  font-size: 15px;
+  color: var(--cor-texto-suave);
+}
+
+.numero strong {
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--cor-lilas);
+}
+
+.verde {
+  color: var(--cor-menta) !important;
+}
+
+.rosa {
+  color: var(--cor-rosa) !important;
+}
+
+.estado.estado-rosa {
+  color: var(--cor-rosa);
+}
+
+.tabela-admin {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-admin th {
+  text-align: left;
+  padding: 8px;
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--cor-texto-suave);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-admin td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+.tabela-admin tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-admin small {
+  color: var(--cor-texto-suave);
+}
+
+.celula-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.botao-mini {
+  padding: 5px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-cartao-fundo);
+  font-family: var(--fonte-pixel);
+  font-size: 15px;
+}
+
+.botao-mini.perigo {
+  border-color: var(--cor-rosa-borda);
+  color: var(--cor-rosa);
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .duas-colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.linha-regra {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 13px;
+}
+
+.linha-regra:last-child {
+  border-bottom: none;
+}
+
+.linha-regra span {
+  color: var(--cor-texto-suave);
+}
+
+.linha-regra strong {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 17px;
+}
+
+.lista-auditoria {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.lista-auditoria li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lista-auditoria small {
+  margin-left: auto;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Recuperar senha: caixa do modo de demonstração ---------- */
+.caixa-demonstracao {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--cor-cartao-fundo);
+  border: 1px dashed var(--cor-dourado);
+  border-radius: 10px;
+  font-family: var(--fonte-pixel);
+}
+
+.caixa-demonstracao span {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.caixa-demonstracao strong {
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: 6px;
+  color: var(--cor-dourado-texto);
+}
+
+/* ---------- Descanso: pausa longa ainda bloqueada ---------- */
+.navegacao a.aba-bloqueada {
+  opacity: 0.4;
+}
+
+/* ---------- Perfil ---------- */
+.conteudo-perfil .linha-nivel span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linha-menu {
+  width: 100%;
+  text-align: left;
+}
+
+.formulario-senha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formulario-senha .botao-principal {
+  height: 40px;
+  font-size: 18px;
+}
+
+/* ---------- Painel admin: filtro de período e miniatura do slime ---------- */
+.filtro-periodo {
+  display: flex;
+  gap: 14px;
+  font-family: var(--fonte-pixel);
+  font-size: 17px;
+  color: var(--cor-texto-suave);
+}
+
+.campo-data {
+  margin-left: 6px;
+  height: 34px;
+  padding: 0 8px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  color: var(--cor-texto);
+  color-scheme: dark;
+}
+
+.previa-slime {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+}
+
+.entrada input[type="range"] {
+  accent-color: var(--cor-roxo);
+}
+
+.status-google {
+  font-size: 11px;
+  color: var(--cor-menta);
+}
+
+.campo-regra {
+  width: 90px;
+  height: 32px;
+  padding: 0 8px;
+  text-align: right;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  color: var(--cor-texto);
+  font-family: var(--fonte-pixel);
+  font-size: 18px;
+}
+
+label.linha-regra {
+  align-items: center;
+}

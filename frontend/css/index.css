@@ -1,0 +1,61 @@
+/* =====================================================
+   INDEX.CSS
+   Estilo exclusivo da tela 02 · Login (index.html).
+   Medidas tiradas do frame "02 · Login" do Figma.
+   ===================================================== */
+
+.conteudo-login {
+  padding-top: 11px;
+  gap: 0;
+}
+
+/* No Figma o texto de apresentação é mais estreito (342px)
+   e por isso quebra em duas linhas */
+.conteudo-login .apresentacao {
+  width: 342px;
+  max-width: 100%;
+  align-self: center;
+}
+
+/* Painel um pouco mais estreito que o conteúdo e com
+   altura fixa de 433px, como no Figma */
+.painel-login {
+  margin: 46px 6px 0 4px;
+  min-height: 433px;
+}
+
+.link-esqueci {
+  align-self: flex-start;
+  font-size: 13px;
+  color: var(--cor-lilas);
+  text-decoration: underline;
+}
+
+.texto-sem-conta {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.mensagem-jornada {
+  margin-top: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.frase-jornada {
+  font-family: var(--fonte-pixel);
+  font-size: 24px;
+  line-height: 1.05;
+  color: var(--cor-lilas);
+}
+
+.texto-jornada {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}

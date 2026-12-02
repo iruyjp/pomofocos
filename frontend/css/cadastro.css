@@ -1,0 +1,20 @@
+/* =====================================================
+   CADASTRO.CSS
+   Estilo exclusivo da tela 01 · Cadastro (cadastro.html).
+   Campos, botões e painel vêm de base.css.
+   ===================================================== */
+
+/* "Já tem uma conta? Entrar" todo em lilás e centralizado */
+.link-entrar {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cor-lilas);
+  text-align: center;
+}
+
+.texto-proximo-passo {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}

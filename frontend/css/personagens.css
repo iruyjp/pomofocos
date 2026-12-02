@@ -1,0 +1,108 @@
+/* =====================================================
+   PERSONAGENS.CSS
+   Estilo exclusivo da tela 03 · Personagem inicial
+   (personagens.html).
+   ===================================================== */
+
+.lista-personagens {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-personagem {
+  height: 96px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+/* Personagem escolhido: fundo azul-petróleo e borda dourada */
+.item-personagem.selecionado {
+  background: var(--cor-selecionado);
+  border-color: var(--cor-dourado);
+}
+
+.retrato-grande {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cor-borda);
+  object-fit: cover;
+}
+
+.info-personagem {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-personagem .nome {
+  font-family: var(--fonte-pixel);
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+.info-personagem .classe {
+  font-family: var(--fonte-pixel);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--cor-lilas);
+}
+
+.item-personagem.selecionado .classe {
+  color: var(--cor-menta);
+}
+
+.info-personagem .descricao {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+/* Bolinha de seleção à direita */
+.marcador-selecao {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-cartao-fundo);
+  font-size: 14px;
+}
+
+.item-personagem.selecionado .marcador-selecao {
+  background: var(--cor-verde);
+}
+
+/* Personagem que ainda não foi liberado (a cada 10 níveis) */
+.item-personagem.bloqueado {
+  cursor: not-allowed;
+}
+
+.item-personagem.bloqueado .retrato-grande {
+  filter: grayscale(1) brightness(0.6);
+}
+
+.item-personagem.bloqueado .nome,
+.item-personagem.bloqueado .classe {
+  color: var(--cor-texto-suave);
+}
+
+.item-personagem.bloqueado .marcador-selecao {
+  font-size: 11px;
+  background: transparent;
+  border: none;
+}

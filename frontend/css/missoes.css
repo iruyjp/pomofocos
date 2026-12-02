@@ -1,0 +1,252 @@
+/* =====================================================
+   MISSOES.CSS
+   Estilo exclusivo da tela 04 · Escolha de missão
+   (missoes.html).
+   ===================================================== */
+
+/* Nesta tela o monstro é menor (49px), porque divide o
+   cartão com a escolha do tempo de batalha */
+.adversario-compacto {
+  padding: 8px;
+  gap: 7px;
+}
+
+.adversario-compacto .imagem-monstro {
+  width: 49px;
+  height: 49px;
+}
+
+.adversario-compacto .vida-monstro {
+  gap: 5px;
+}
+
+.adversario-compacto .nome-monstro {
+  font-size: 17px;
+}
+
+.adversario-compacto .nivel-monstro {
+  font-size: 11px;
+}
+
+.adversario-compacto .pontos-vida {
+  font-size: 13px;
+}
+
+.adversario-compacto .barra {
+  height: 8px;
+}
+
+/* Setas para trocar de monstro (RF12) */
+.seta-monstro {
+  width: 22px;
+  height: 49px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  font-family: var(--fonte-pixel);
+  font-size: 22px;
+  color: var(--cor-lilas);
+}
+
+.seta-monstro:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.monstro-bloqueado {
+  opacity: 0.35;
+}
+
+/* Caixa "TEMPO DE BATALHA" encaixada embaixo do monstro */
+.duracao {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}
+
+.rotulo-duracao {
+  font-family: var(--fonte-pixel);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.opcoes-duracao {
+  display: flex;
+  gap: 6px;
+}
+
+.opcao-duracao {
+  width: 55px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  font-family: var(--fonte-pixel);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.opcao-duracao.selecionada {
+  background: var(--cor-roxo);
+}
+
+/* O "✓ " aparece só na opção escolhida */
+.opcao-duracao.selecionada::before {
+  content: "✓ ";
+  white-space: pre;
+}
+
+/* Painel da lista de tarefas */
+.painel-tarefas {
+  padding: 18px;
+  gap: 10px;
+  min-height: 208px;
+}
+
+.titulo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: var(--fonte-pixel);
+}
+
+.titulo-lista h2 {
+  font-weight: 400;
+  font-size: 29.5px;
+  line-height: 1.05;
+  margin-top: -3px;
+}
+
+.botao-nova {
+  font-family: var(--fonte-pixel);
+  font-size: 19px;
+  color: var(--cor-lilas-claro);
+}
+
+/* Campo que aparece ao clicar em "+ NOVA" */
+.nova-tarefa {
+  display: flex;
+  gap: 6px;
+}
+
+.nova-tarefa input {
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  outline: none;
+  font-size: 13px;
+}
+
+.nova-tarefa button {
+  width: 44px;
+  border-radius: 10px;
+  background: var(--cor-roxo);
+  font-family: var(--fonte-pixel);
+  font-size: 17px;
+}
+
+.lista-tarefas {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.lista-vazia {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.lista-vazia b {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--cor-lilas-claro);
+}
+
+/* Editar (✎) e excluir (✕) em cada tarefa */
+.acoes-tarefa {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  align-self: center;
+}
+
+.acoes-tarefa button {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-family: var(--fonte-texto);
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.acoes-tarefa button:hover {
+  background: var(--cor-cartao-fundo);
+  color: var(--cor-lilas);
+}
+
+.tarefa {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--fonte-pixel);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+/* Tarefa escolhida: caixa com borda roxa */
+.tarefa.selecionada {
+  width: 292px;
+  min-height: 52px;
+  margin-bottom: 9px;
+  padding: 8px 8px 8px 7px;
+  background: rgba(19, 21, 69, 0.63);
+  border: 1px solid var(--cor-roxo);
+  border-radius: 10px;
+}
+
+.marca-tarefa {
+  width: 15px;
+  flex-shrink: 0;
+}
+
+.tarefa.selecionada .marca-tarefa {
+  font-family: var(--fonte-texto);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--cor-roxo);
+}
+
+.texto-tarefa {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tarefa.selecionada .nome-tarefa {
+  font-size: 18px;
+  line-height: 1.05;
+}
+
+.detalhe-tarefa {
+  font-family: var(--fonte-texto);
+  font-size: 9.3px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}

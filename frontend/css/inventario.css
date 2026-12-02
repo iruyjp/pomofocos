@@ -1,0 +1,159 @@
+/* =====================================================
+   INVENTARIO.CSS
+   Estilo exclusivo da tela 11 · Inventário pós-vitória
+   (inventario.html). No Figma esta tela usa uma escala
+   um pouco menor (0,9) para caber os 9 espaços.
+   ===================================================== */
+
+.conteudo-inventario {
+  width: 353px;
+  max-width: 100%;
+  margin: 10px auto 0;
+  padding: 10.8px 14.4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.conteudo-inventario .apresentacao {
+  gap: 6.3px;
+  padding-bottom: 3.6px;
+}
+
+.conteudo-inventario .titulo-tela {
+  font-size: 27px;
+}
+
+.conteudo-inventario .subtitulo-tela {
+  font-size: 11.7px;
+}
+
+/* Navegação um pouco menor nesta tela */
+.conteudo-inventario .navegacao {
+  height: 38px;
+  padding: 3.6px;
+  gap: 3.6px;
+}
+
+.conteudo-inventario .navegacao a {
+  font-size: 13.5px;
+}
+
+.conteudo-inventario .navegacao a.pequeno {
+  font-size: 11.7px;
+}
+
+/* Personagem ativo menor */
+.conteudo-inventario .personagem-ativo {
+  height: 74px;
+  padding: 10.8px;
+  gap: 10.8px;
+}
+
+.conteudo-inventario .retrato {
+  width: 43px;
+  height: 43px;
+  border-width: 1.8px;
+}
+
+.conteudo-inventario .evolucao {
+  gap: 4.5px;
+}
+
+.conteudo-inventario .nome-personagem {
+  font-size: 19.9px;
+}
+
+.conteudo-inventario .linha-nivel {
+  font-size: 13.5px;
+}
+
+.conteudo-inventario .barra {
+  height: 9px;
+}
+
+/* Grade 3 × 3 de espaços do inventário */
+.equipamentos {
+  padding: 10.8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.espaco-item {
+  height: 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.espaco-item.selecionado {
+  border-color: var(--cor-dourado);
+}
+
+.espaco-item .emoji {
+  font-size: 24.4px;
+  line-height: normal;
+}
+
+.espaco-item .nome-item {
+  font-family: var(--fonte-pixel);
+  font-size: 12.6px;
+  line-height: normal;
+}
+
+.espaco-item.bloqueado {
+  cursor: default;
+}
+
+.espaco-item.bloqueado .emoji {
+  opacity: 0.3;
+}
+
+.espaco-item.bloqueado .nome-item {
+  color: var(--cor-texto-suave);
+}
+
+/* Painel com o item selecionado */
+.painel-item {
+  padding: 14.4px;
+  gap: 10.8px;
+}
+
+.item-destaque {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.item-destaque h2 {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 20.8px;
+  line-height: 1.05;
+}
+
+.item-destaque .estado {
+  padding: 3.6px 7.2px;
+  font-size: 13.5px;
+}
+
+.descricao-item {
+  font-size: 10.8px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.espacos-mochila {
+  font-family: var(--fonte-pixel);
+  font-size: 15.3px;
+  line-height: 1.35;
+  color: var(--cor-lilas);
+}

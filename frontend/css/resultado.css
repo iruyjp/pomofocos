@@ -1,0 +1,187 @@
+/* =====================================================
+   RESULTADO.CSS
+   Estilo das telas de resultado da sessão:
+     09 · Vitória — ciclo concluído → vitoria.html
+     10 · Derrota — desistência     → derrota.html
+   As duas têm o mesmo esqueleto (personagem, monstro,
+   painel com recompensas), então dividem este arquivo.
+   ===================================================== */
+
+/* ---------- Vitória ---------- */
+.titulo-vitoria {
+  color: var(--cor-dourado-texto);
+}
+
+/* Monstro derrotado fica apagado */
+.monstro-derrotado {
+  opacity: 0.35;
+}
+
+.resultado-ciclo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tempo-zerado {
+  font-family: var(--fonte-pixel);
+  font-size: 42px;
+  line-height: 1.05;
+  color: var(--cor-menta);
+}
+
+.resultado-ciclo .estado {
+  align-self: center;
+}
+
+/* Caixinhas de recompensa (XP e item) */
+.recompensas {
+  display: flex;
+  gap: 10px;
+}
+
+.caixa-recompensa {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--cor-cartao-fundo);
+  border-radius: 10px;
+}
+
+.caixa-recompensa strong {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.caixa-recompensa span {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.caixa-xp {
+  width: 110px;
+  height: 94px;
+  flex-shrink: 0;
+}
+
+.caixa-xp strong {
+  font-size: 33px;
+  color: var(--cor-lilas);
+}
+
+.caixa-item {
+  flex: 1;
+  height: 94px;
+}
+
+.caixa-item .emoji-item {
+  font-size: 25px;
+  line-height: normal;
+  color: inherit;
+}
+
+.caixa-item strong {
+  font-size: 21px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* Faixa "PRIMEIRA VITÓRIA" com borda dourada */
+.conquista-desbloqueada {
+  padding: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-color: var(--cor-dourado);
+}
+
+.emoji-conquista {
+  font-size: 28px;
+  line-height: normal;
+}
+
+.conquista-desbloqueada div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.conquista-desbloqueada strong {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.05;
+  color: var(--cor-dourado-conquista);
+}
+
+.conquista-desbloqueada p {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Derrota ---------- */
+.painel-derrota {
+  border-color: var(--cor-rosa-borda);
+}
+
+.titulo-derrota {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 39px;
+  line-height: 1.05;
+  color: var(--cor-rosa);
+}
+
+.texto-interrompida {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.caixa-sem-xp,
+.caixa-sem-item {
+  flex: 1;
+  gap: 5px;
+}
+
+.caixa-sem-xp strong {
+  font-size: 29px;
+  color: var(--cor-texto-suave);
+}
+
+.caixa-sem-item strong {
+  font-size: 25px;
+}
+
+/* ---------- Janela "VOCÊ EVOLUIU!" (T10: animação de evolução) ---------- */
+.janela.janela-evolucao {
+  animation: evoluir 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+  box-shadow: 0 0 0 3px rgba(244, 204, 122, 0.25), 0 0 60px rgba(124, 58, 237, 0.55);
+}
+
+.janela-evolucao .janela-icone {
+  display: inline-block;
+  animation: brilhar 1.6s ease-in-out infinite;
+}
+
+.janela-evolucao .janela-titulo {
+  color: var(--cor-dourado-texto);
+}
+
+.janela-evolucao .janela-destaque strong {
+  color: var(--cor-lilas);
+}
+
+@keyframes evoluir {
+  0% { transform: translateY(-50%) scale(0.4); opacity: 0; }
+  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes brilhar {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+  50% { transform: scale(1.12); filter: drop-shadow(0 0 8px #f6d791); }
+}

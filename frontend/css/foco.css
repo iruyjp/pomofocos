@@ -1,0 +1,204 @@
+/* =====================================================
+   FOCO.CSS
+   Estilo das telas da sessão de foco:
+     05 · Foco iniciado       → foco.html
+     06 · Foco em andamento   → foco-andamento.html
+     07 · Sessão pausada      → sessao-pausada.html
+     08 · Confirmar desistência → desistir.html
+   As quatro usam o mesmo HTML; o que muda é a classe do
+   <main> (sessao-pausada) e a janela de desistência.
+   Medidas tiradas dos frames do Figma (escala 0,92 nas
+   telas 05–07, que têm a navegação no topo).
+   ===================================================== */
+
+.navegacao.navegacao-foco {
+  margin: 22px 16px 0;
+}
+
+.conteudo-foco {
+  width: 358px;
+  max-width: 100%;
+  margin: 9px auto 0;
+  padding: 11px 14.7px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12.85px;
+}
+
+/* ---- Personagem ativo (versão menor) ---- */
+.conteudo-foco .personagem-ativo {
+  padding: 11px;
+  gap: 11px;
+}
+
+.conteudo-foco .retrato {
+  width: 44px;
+  height: 44px;
+  border-width: 1.8px;
+}
+
+.conteudo-foco .evolucao {
+  gap: 4.6px;
+}
+
+.conteudo-foco .nome-personagem {
+  font-size: 20.2px;
+}
+
+.conteudo-foco .linha-nivel {
+  font-size: 13.8px;
+}
+
+.conteudo-foco .barra {
+  height: 9.2px;
+}
+
+/* ---- Monstro (versão menor) ---- */
+.conteudo-foco .adversario {
+  padding: 11px;
+  gap: 9.2px;
+}
+
+.conteudo-foco .imagem-monstro {
+  width: 70px;
+  height: 70px;
+}
+
+.conteudo-foco .vida-monstro {
+  gap: 6.4px;
+}
+
+.conteudo-foco .nome-monstro {
+  font-size: 19.3px;
+}
+
+.conteudo-foco .nivel-monstro {
+  font-size: 12.85px;
+}
+
+.conteudo-foco .pontos-vida {
+  font-size: 14.7px;
+}
+
+/* ---- Painel do cronômetro ---- */
+.painel-cronometro {
+  padding: 14.7px;
+  gap: 11px;
+}
+
+.cronometro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9.2px;
+}
+
+.painel-cronometro .estado {
+  align-self: center;
+  padding: 3.7px 7.3px;
+  font-size: 13.8px;
+}
+
+/* Relógio redondo. O anel colorido é desenhado com
+   conic-gradient e a variável --progresso (0 a 1 = tempo
+   que ainda falta). O script atualiza essa variável. */
+.relogio {
+  --progresso: 1;
+  --cor-anel: var(--cor-roxo);
+  position: relative;
+  width: 187px;
+  height: 187px;
+  border-radius: 50%;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.relogio::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(var(--cor-anel) calc(var(--progresso) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px));
+}
+
+.tempo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75px;
+  text-align: center;
+  font-family: var(--fonte-pixel);
+}
+
+.tempo .tempo-restante {
+  font-size: 55px;
+  line-height: 1.05;
+}
+
+.tempo .tempo-legenda {
+  font-size: 15.6px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.dica-cronometro {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.painel-cronometro .missao-atual {
+  gap: 5.5px;
+}
+
+.painel-cronometro .missao-atual .rotulo {
+  font-size: 14.7px;
+}
+
+.painel-cronometro .missao-atual .tarefa {
+  font-size: 13.8px;
+}
+
+/* ---- Estado PAUSADO (tela 07) ---- */
+.sessao-pausada .relogio {
+  --cor-anel: var(--cor-lilas);
+  border-color: var(--cor-dourado);
+}
+
+.sessao-pausada .painel-cronometro .estado {
+  color: var(--cor-lilas);
+}
+
+/* A janela "DESISTIR DA SESSÃO?" (tela 08) agora é a janela
+   genérica do base.css (seção 17), criada pelo comum.js. */
+
+/* ---- Sem sessão ativa ---- */
+.painel-vazio {
+  margin-top: 20px;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.emoji-vazio {
+  font-size: 40px;
+}
+
+.painel-vazio h2 {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.05;
+}
+
+.painel-vazio p {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}

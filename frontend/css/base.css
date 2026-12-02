@@ -1,0 +1,832 @@
+/* =====================================================
+   BASE.CSS
+   Este arquivo é usado por TODAS as telas do app.
+   Contém: cores e fontes do Figma (projeto POMOFOCOS),
+   reset básico e os componentes que se repetem em mais
+   de uma página (moldura do celular, barra de status,
+   cabeçalho, navegação, cartões, botões etc).
+   ===================================================== */
+
+/* Fontes do Figma (VT323 e Inter) guardadas na pasta fontes/,
+   assim o app funciona mesmo sem internet. Licença SIL OFL. */
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fontes/vt323-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fontes/vt323-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fontes/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fontes/inter-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* -----------------------------------------------------
+   1. CORES E FONTES (iguais ao Figma)
+   ----------------------------------------------------- */
+:root {
+  --cor-fundo-topo: #070814;
+  --cor-fundo-base: #12142e;
+  --cor-cartao: #161830;          /* painéis e cartões */
+  --cor-cartao-fundo: #0d0e20;    /* campos, slots, barras vazias */
+  --cor-borda: #3f4275;
+
+  --cor-roxo: #7c3aed;            /* botão principal e aba ativa */
+  --cor-lilas: #b88af6;           /* destaque secundário / XP */
+  --cor-lilas-claro: #e9d9ff;
+  --cor-menta: #57e1b0;           /* textos de status */
+  --cor-verde: #10b981;           /* vida do monstro / confirmado */
+  --cor-dourado: #f4cc7a;         /* borda de destaque */
+  --cor-dourado-texto: #f6d791;
+  --cor-dourado-conquista: #f5d887;
+  --cor-rosa: #ff9daf;            /* alerta / derrota */
+  --cor-rosa-borda: #cb8198;
+  --cor-selecionado: #18394a;     /* personagem selecionado */
+
+  --cor-texto: #f1f5f9;
+  --cor-texto-suave: #a4aec5;
+
+  --sombra-painel: 2px 6px 6px 3px rgba(0, 0, 0, 0.25);
+
+  --fonte-pixel: "VT323", monospace;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+}
+
+/* -----------------------------------------------------
+   2. RESET BÁSICO
+   ----------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background: #04050d;
+  color: var(--cor-texto);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* -----------------------------------------------------
+   3. MOLDURA DA TELA (largura de celular, 390px)
+   No celular ocupa a tela toda; no computador aparece
+   como uma moldura centralizada.
+   ----------------------------------------------------- */
+.tela-celular {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 800px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cor-fundo-topo) 0%, var(--cor-fundo-base) 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 499px) {
+  .tela-celular {
+    height: 100dvh;
+    min-height: 760px;
+  }
+}
+
+@media (min-width: 500px) {
+  body {
+    padding: 24px 0;
+  }
+
+  .tela-celular {
+    box-shadow: 0 0 0 1px var(--cor-borda), 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* -----------------------------------------------------
+   5. CABEÇALHO (marca POMOFÓCOS + texto da etapa)
+   ----------------------------------------------------- */
+.cabecalho-app {
+  height: 58px;
+  margin-top: 8px;
+  flex-shrink: 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--fonte-pixel);
+  white-space: nowrap;
+}
+
+.marca {
+  display: flex;
+  gap: 7px;
+  padding: 6px 10px;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: normal;
+}
+
+.marca .icone-marca {
+  color: var(--cor-menta);
+}
+
+.cabecalho-app .info-cabecalho {
+  font-size: 17px;
+  color: var(--cor-menta);
+}
+
+/* -----------------------------------------------------
+   6. CONTEÚDO E APRESENTAÇÃO (título + subtítulo)
+   ----------------------------------------------------- */
+.conteudo {
+  padding: 12px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apresentacao {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 4px;
+  text-align: center;
+}
+
+.titulo-tela {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+.subtitulo-tela {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.texto-ajuda {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+/* -----------------------------------------------------
+   7. PAINEL (cartão grande arredondado)
+   ----------------------------------------------------- */
+.painel {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Painel com sombra e sem borda (login e cadastro) */
+.painel.painel-sombra {
+  border: none;
+  box-shadow: var(--sombra-painel);
+}
+
+/* Cartão menor (personagem ativo, monstro, conquistas) */
+.cartao {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}
+
+/* -----------------------------------------------------
+   8. CAMPOS DE FORMULÁRIO
+   ----------------------------------------------------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-family: var(--fonte-pixel);
+  font-size: 17px;
+  line-height: normal;
+}
+
+.entrada {
+  height: 46px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}
+
+.entrada:focus-within {
+  border-color: var(--cor-roxo);
+}
+
+.entrada .icone-campo {
+  font-size: 17px;
+  color: var(--cor-lilas);
+}
+
+.entrada input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--cor-texto);
+}
+
+.entrada input::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+/* -----------------------------------------------------
+   9. BOTÕES
+   ----------------------------------------------------- */
+.botao-principal,
+.botao-contorno {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-pixel);
+  font-size: 21px;
+  line-height: normal;
+  white-space: nowrap;
+  transition: filter 0.15s, transform 0.08s;
+}
+
+.botao-principal {
+  background: var(--cor-roxo);
+  color: var(--cor-texto);
+}
+
+.botao-contorno {
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-roxo);
+  color: var(--cor-lilas);
+}
+
+.botao-principal:hover,
+.botao-contorno:hover {
+  filter: brightness(1.12);
+}
+
+.botao-principal:active,
+.botao-contorno:active {
+  transform: translateY(1px);
+}
+
+.link-lilas {
+  color: var(--cor-lilas);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* -----------------------------------------------------
+   10. ÁREA DE AÇÕES (faixa fixa no rodapé da tela)
+   ----------------------------------------------------- */
+.acoes-tela {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 14px 24px 28px;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.acoes-lado-a-lado {
+  display: flex;
+  gap: 10px;
+}
+
+.acoes-lado-a-lado > * {
+  flex: 1;
+}
+
+
+/* -----------------------------------------------------
+   11. NAVEGAÇÃO (Foco / Missões / Inventário / Conquistas)
+   ----------------------------------------------------- */
+.navegacao {
+  height: 42px;
+  padding: 3px;
+  display: flex;
+  gap: 4px;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}
+
+.navegacao a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-cartao-fundo);
+  border-radius: 10px;
+  font-family: var(--fonte-pixel);
+  font-size: 15px;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.navegacao a.pequeno {
+  font-size: 13px;
+}
+
+.navegacao a.aba-ativa {
+  background: var(--cor-roxo);
+  color: var(--cor-texto);
+}
+
+/* -----------------------------------------------------
+   12. PERSONAGEM ATIVO (retrato + nível + barra de XP)
+   ----------------------------------------------------- */
+.personagem-ativo {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.retrato {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cor-borda);
+  object-fit: cover;
+}
+
+.evolucao {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nome-personagem {
+  font-family: var(--fonte-pixel);
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+.linha-nivel {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fonte-pixel);
+  font-size: 15px;
+  line-height: normal;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.linha-nivel .xp {
+  color: var(--cor-lilas);
+}
+
+/* Barra de progresso (XP em lilás, vida em verde) */
+.barra {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--cor-cartao-fundo);
+  overflow: hidden;
+}
+
+.barra .preenchimento {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--cor-lilas);
+  transition: width 0.4s linear;
+}
+
+.barra.barra-vida .preenchimento {
+  background: var(--cor-verde);
+}
+
+/* -----------------------------------------------------
+   13. MONSTRO (Slime da distração + pontos de vida)
+   ----------------------------------------------------- */
+.adversario {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.imagem-monstro {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.vida-monstro {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nome-monstro {
+  font-family: var(--fonte-pixel);
+  font-size: 21px;
+  line-height: normal;
+}
+
+.linha-vida {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fonte-pixel);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.linha-vida .nivel-monstro {
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+.linha-vida .pontos-vida {
+  font-size: 16px;
+  color: var(--cor-menta);
+}
+
+/* -----------------------------------------------------
+   14. SELO DE ESTADO ("● FOCO EM ANDAMENTO", "NOVO" ...)
+   ----------------------------------------------------- */
+.estado {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 8px;
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  font-family: var(--fonte-pixel);
+  font-size: 15px;
+  line-height: normal;
+  color: var(--cor-menta);
+  white-space: nowrap;
+}
+
+.estado.estado-lilas {
+  color: var(--cor-lilas);
+}
+
+/* -----------------------------------------------------
+   15. MISSÃO ATUAL (rótulo + nome da tarefa)
+   ----------------------------------------------------- */
+.missao-atual {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.missao-atual .rotulo {
+  font-family: var(--fonte-pixel);
+  font-size: 16px;
+  color: var(--cor-texto-suave);
+}
+
+.missao-atual .tarefa {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* -----------------------------------------------------
+   16. BOTÃO VOLTAR (fica antes da marca no cabeçalho)
+   ----------------------------------------------------- */
+.grupo-marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.botao-voltar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-family: var(--fonte-pixel);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--cor-lilas);
+}
+
+.botao-voltar:hover {
+  border-color: var(--cor-roxo);
+}
+
+
+/* Botão "Sair do PomoFócos" (RF18) — no topo das telas do jogo,
+   ao lado da informação do cabeçalho. Mesmo tamanho do voltar. */
+.cabecalho-app .acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.botao-sair-app {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-rosa-borda);
+  border-radius: 8px;
+  color: var(--cor-rosa);
+  cursor: pointer;
+}
+
+.botao-sair-app:hover {
+  border-color: var(--cor-rosa);
+  background: var(--cor-cartao-fundo);
+}
+
+/* -----------------------------------------------------
+   17. JANELA DE CONFIRMAÇÃO (mesmo visual da tela 08)
+   Criada pelo comum.js → abrirJanela()
+   ----------------------------------------------------- */
+.janela-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(3, 4, 11, 0.85);
+}
+
+.janela {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  right: 24px;
+  z-index: 11;
+  transform: translateY(-50%);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-dourado);
+  border-radius: 16px;
+}
+
+.janela-icone {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.janela-titulo {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.janela-texto {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.janela-destaque {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--cor-cartao-fundo);
+  border-radius: 10px;
+}
+
+.janela-destaque strong {
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.05;
+  color: var(--cor-rosa);
+}
+
+.janela-destaque p {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+/* -----------------------------------------------------
+   18. AVISO RÁPIDO (toast) — criado pelo comum.js
+   ----------------------------------------------------- */
+.aviso {
+  position: absolute;
+  top: 70px;
+  left: 16px;
+  right: 16px;
+  z-index: 12;
+  padding: 12px 40px 12px 14px;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-menta);
+  border-radius: 10px;
+  box-shadow: var(--sombra-painel);
+  animation: descer-aviso 0.25s ease-out;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.aviso strong {
+  display: block;
+  font-family: var(--fonte-pixel);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--cor-menta);
+}
+
+.aviso p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+.aviso-erro {
+  border-color: var(--cor-rosa-borda);
+}
+
+.aviso-erro strong {
+  color: var(--cor-rosa);
+}
+
+.aviso-ouro {
+  border-color: var(--cor-dourado);
+}
+
+.aviso-ouro strong {
+  color: var(--cor-dourado-conquista);
+}
+
+.aviso.saindo {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.fechar-aviso {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+@keyframes descer-aviso {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mensagem de erro embaixo de formulários */
+.mensagem-erro {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--cor-rosa);
+  text-align: center;
+}
+
+/* Botão desativado (ex.: missão bloqueada) */
+.botao-principal:disabled,
+.botao-principal.desativado {
+  background: var(--cor-cartao-fundo);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* -----------------------------------------------------
+   19. UTILITÁRIOS
+   ----------------------------------------------------- */
+.escondido {
+  display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cor-lilas);
+  outline-offset: 2px;
+}
+
+/* -----------------------------------------------------
+   20. LOGIN COM GOOGLE (RF19)
+   ----------------------------------------------------- */
+.divisor-ou {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+.divisor-ou::before,
+.divisor-ou::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--cor-borda);
+}
+
+.area-google {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Botão usado enquanto o ID do Google não está configurado */
+.botao-google {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  color: #1f1f1f;
+  border-radius: 10px;
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Logo do Google (SVG em 4 cores) */
+.icone-google {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+}
