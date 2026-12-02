@@ -46,39 +46,18 @@
         </div>
         <p id="erro-admin" class="mensagem-erro escondido" role="alert"></p>
         <button type="submit" class="botao-principal">CONTINUAR</button>
-        <p class="texto-ajuda">5 tentativas erradas bloqueiam o acesso por 15 minutos.</p>
+        <p class="texto-ajuda">Tentativas de acesso limitadas pelo servidor.</p>
       </form>
 
-      <form id="etapa-codigo" class="painel painel-sombra escondido" novalidate>
-        <h2 class="titulo-painel">VERIFICAÇÃO EM 2 ETAPAS</h2>
-        <p class="texto-painel">Digite o código de 6 dígitos do seu app autenticador.</p>
-
-        <!-- Sem servidor ainda: o código aparece aqui -->
-        <div class="caixa-demonstracao">
-          <span>MODO DE DEMONSTRAÇÃO · CÓDIGO</span>
-          <strong id="codigo-2fa">000000</strong>
-        </div>
-
-        <div class="caixas-codigo">
-          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 1" />
-          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 2" />
-          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 3" />
-          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 4" />
-          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 5" />
-          <input class="digito-codigo" inputmode="numeric" maxlength="1" aria-label="Dígito 6" />
-        </div>
-        <p id="erro-codigo" class="mensagem-erro escondido" role="alert"></p>
-        <button type="submit" class="botao-principal">ENTRAR NO PAINEL</button>
-        <button type="button" id="voltar-etapa-senha" class="botao-contorno">VOLTAR</button>
-      </form>
+      
     </div>
 
     <div class="acoes-tela">
-      <p class="texto-ajuda">Sessão expira após 30 min sem uso · todos os acessos são registrados</p>
+      <p class="texto-ajuda">Sessão administrativa válida por até uma hora.</p>
     </div>
   </main>
 
-  <script src="js/armazenamento.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/jogo.js"></script>
   <script src="js/comum.js"></script>
   <script src="js/admin-login.js"></script>
