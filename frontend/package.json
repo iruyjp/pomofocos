@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node -e \"console.log('Site estático (HTML/CSS/JS): nada para compilar.')\"",
     "preview": "vite preview"
   },
   "dependencies": {

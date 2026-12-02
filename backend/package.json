@@ -26,5 +26,8 @@
     "@types/cors": "^2.8.17",
     "@types/bcrypt": "^5.0.2",
     "@types/jsonwebtoken": "^9.0.6"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
   }
 }

@@ -20,7 +20,9 @@ npm run dev
 
 GET http://localhost:3333/api/health retorna `{"status":"ok"}`. Esta rota verifica o servidor HTTP, não a conexão ao banco.
 
-A rota legada `/sessoes/:id/concluir` e seu alias `/api/sessoes/:id/concluir` ainda são protótipos sem persistência ou autenticação. Não utilizar em produção.
+Depois das migrações, rode `node prisma/seed.js` para criar missões, recompensas, personagens e conquistas. Sem isso a tela de personagens mostra "catálogo indisponível" e nenhuma conquista é liberada.
+
+Em produção atrás de proxies (Vercel → Render), `TRUST_PROXY` define quantos saltos de proxy confiar para descobrir o IP real do usuário (padrão 2).
 
 `src/app.ts` configura Express; `src/server.ts` inicia o servidor; `src/config/database.ts` centraliza Prisma; `src/middlewares/error.middleware.ts` trata erros. A modelagem existente foi preservada.
 

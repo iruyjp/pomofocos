@@ -211,8 +211,20 @@
 }
 
 /* Tarefa escolhida: caixa com borda roxa */
+.tarefa {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tarefa .nome-tarefa {
+  flex: 1;
+  min-width: 0;
+}
+
 .tarefa.selecionada {
-  width: 292px;
+  width: 100%;
+  max-width: 292px;
+  box-sizing: border-box;
   min-height: 52px;
   margin-bottom: 9px;
   padding: 8px 8px 8px 7px;
